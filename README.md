@@ -57,6 +57,7 @@ orientation, inside the bin, no overlaps and, with `--support 0.7`, vertical sup
 | `metasolver/`, `problems/clp/` | the solver (`main_bpp.cpp`; BSG in `metasolver/strategies`, blocks, spaces and the VCS function in `problems/clp`) |
 | `problems/clp/benchs/MPV/original` | the 320 instances of Martello, Pisinger and Vigo (2000), classes 1 to 8 |
 | `problems/clp/benchs/MPV/instances`, `instances23` | the generated development sets (240 instances of classes 1 and 4–8, 80 of classes 2 and 3) |
+| `problems/clp/benchs/Elhedhli2019` | the 160 industrial instances, generated with the generator of Elhedhli, Gzara and Yildiz (2019) (see its README) |
 | `problems/clp/benchs/Feng2015` | the 315 large instances of Feng, Moon and Shin (2015), converted to the format of the solver (see its README) |
 | `problems/clp/benchs/MPV/gen_mpv.py`, `tools/instances/gen_mpv_sets.py` | the generator and the script that regenerates the blind set from its recorded seeds |
 | `tools/instances/` | converters for the instances of Elhedhli et al. (2019), Feng et al. (2015) and Croci et al. (2026) |
@@ -97,8 +98,6 @@ The analysis needs Python 3 with `numpy` and `scipy` (and `matplotlib` for the f
 
 ## Instances that are not included
 
-- **Elhedhli, Gzara and Yildiz (2019)**, the industrial instances with vertical support: available from those authors on request.
-  `tools/instances/convert_instance_cg.py` converts them (pallet 1200 × 800 × 2055 mm).
 - **Croci et al. (2026)**: <https://github.com/Daddeee/tetris-beam-search-instances>, converted with `tools/instances/convert_croci_e80.py`
   (`--lb` adds the weight and the load capacity of every box).
 
