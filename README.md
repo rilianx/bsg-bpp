@@ -4,6 +4,8 @@ Code, instances and results of the paper
 
 > I. Araya, N. Fuentes and G. Tello. *A single container loader with learned priorities for the three-dimensional bin packing problem.* Submitted to the European Journal of Operational Research.
 
+Archived at Zenodo: https://doi.org/10.5281/zenodo.25250414
+
 `BSG_BPP` solves the three-dimensional bin packing problem with identical bins. It loads the bins one at a time with BSG,
 a beam search for the single container loading problem, guided by box profits that a squeaky wheel loop learns from one
 construction to the next, and recombines the bins built during the search with a set covering or set partitioning model
