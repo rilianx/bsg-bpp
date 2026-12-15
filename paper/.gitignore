@@ -1,0 +1,11 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fdb_latexmk
+*.fls
+*.spl
+*.tdo
+main_kindle.*
+!submission/out/source/main.bbl

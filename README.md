@@ -65,7 +65,8 @@ orientation, inside the bin, no overlaps and, with `--support 0.7`, vertical sup
 | `tools/irace/` | the irace scenarios of configurations A (`v2_mpv`) and B (`v2_ind`) |
 | `tools/analysis/` | the scripts that build the tables and the figure of the paper; `literature/` holds the published values we compare with |
 | `results/bpp/` | the result files of every experiment of the paper (see below) |
-| `tables/` | the LaTeX tables as produced by the scripts, identical to those of the paper |
+| `tables/` | the LaTeX tables as produced by the scripts; the paper inputs them directly |
+| `paper/` | the manuscript (LaTeX sources, `main.pdf`, highlights and cover letter; see below) |
 
 Comments in the source code and in the scripts are partly in Spanish.
 
@@ -95,6 +96,17 @@ python3 tools/analysis/plot_croci_pallets.py <croci repo>/instances/e80 <croci r
 ```
 
 The analysis needs Python 3 with `numpy` and `scipy` (and `matplotlib` for the figure).
+
+## Paper
+
+`paper/main.tex` is the manuscript, in the `elsarticle` class of Elsevier; its tables are those of `tables/`. To build it:
+
+```bash
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
+
+`paper/submission/make_submission.py` flattens the sources into one file (Editorial Manager does not accept subfolders) and writes
+the files for the journal to `paper/submission/out`.
 
 ## Instances that are not included
 
