@@ -57,6 +57,7 @@ orientation, inside the bin, no overlaps and, with `--support 0.7`, vertical sup
 | `metasolver/`, `problems/clp/` | the solver (`main_bpp.cpp`; BSG in `metasolver/strategies`, blocks, spaces and the VCS function in `problems/clp`) |
 | `problems/clp/benchs/MPV/original` | the 320 instances of Martello, Pisinger and Vigo (2000), classes 1 to 8 |
 | `problems/clp/benchs/MPV/instances`, `instances23` | the generated development sets (240 instances of classes 1 and 4–8, 80 of classes 2 and 3) |
+| `problems/clp/benchs/Feng2015` | the 315 large instances of Feng, Moon and Shin (2015), converted to the format of the solver (see its README) |
 | `problems/clp/benchs/MPV/gen_mpv.py`, `tools/instances/gen_mpv_sets.py` | the generator and the script that regenerates the blind set from its recorded seeds |
 | `tools/instances/` | converters for the instances of Elhedhli et al. (2019), Feng et al. (2015) and Croci et al. (2026) |
 | `tools/runners/run_campaign.py`, `tools/chains/` | the experiment runner (parallel runs, validation of every solution, one CSV per campaign) and the list of campaigns |
@@ -86,7 +87,7 @@ with `6d3fc0ba9`, which is the code of this repository; the later commits only a
 python3 tools/analysis/make_tables_v2.py          # tables/v2_*.tex  (benchmark of Martello et al. and industrial instances)
 python3 tools/analysis/an_v3.py                   # tables/v3_ind_comp.tex and the analyses of results/bpp/campaigns/v3
 BPP_RESULTS=results/bpp/campaigns/v3 python3 tools/analysis/an_diag.py   # diagnostics on classes 2 and 3
-python3 tools/analysis/an_data_large.py results/bpp/data_large/i5/data_large_s1.csv <converted Feng instances>
+python3 tools/analysis/an_data_large.py results/bpp/data_large/i5/data_large_s1.csv problems/clp/benchs/Feng2015
 python3 tools/analysis/an_croci_e80.py results/bpp/croci/i5 <converted Croci instances> croci_e80lb
 python3 tools/analysis/plot_croci_pallets.py <croci repo>/instances/e80 <croci repo>/solutions/e80/k10 \
   results/bpp/croci/i5/croci_e80lb_rotz_s1_sol/e80_178455_B.csv 178455 croci_pallets
@@ -98,8 +99,6 @@ The analysis needs Python 3 with `numpy` and `scipy` (and `matplotlib` for the f
 
 - **Elhedhli, Gzara and Yildiz (2019)**, the industrial instances with vertical support: available from those authors on request.
   `tools/instances/convert_instance_cg.py` converts them (pallet 1200 × 800 × 2055 mm).
-- **Feng, Moon and Shin (2015)**, the large instances: their original address (`http://scm.snu.ac.kr/research/Data_Large.rar`) is no longer active;
-  we used the copy in <https://github.com/gtello79/MCLP_BinPackingProblem> (`benchs/Data_Large`), converted with `tools/instances/convert_data_large.py`.
 - **Croci et al. (2026)**: <https://github.com/Daddeee/tetris-beam-search-instances>, converted with `tools/instances/convert_croci_e80.py`
   (`--lb` adds the weight and the load capacity of every box).
 
