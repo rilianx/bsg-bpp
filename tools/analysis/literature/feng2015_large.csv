@@ -1,0 +1,26 @@
+# Feng, Moon y Shin (2015), "Hybrid genetic algorithms for the three-dimensional multiple container packing problem", FSMJ 27:451-477,
+# DOI 10.1007/s10696-013-9181-8, Tabla 5 (HGA-L): espacio desperdiciado medio (m3) sobre las 15 instancias de cada tamano (cinco corridas por instancia)
+# y tiempo de computo (min). Contenedor de 20 x 8 x 8 pies (~36.25 m3), seis rotaciones; Pentium 4 a 3.4 GHz, 1 GB de RAM.
+# El articulo no reporta numero de contenedores: desperdicio = contenedores x volumen del contenedor - volumen de las cajas.
+n,waste_m3,time_min
+100,12.46,1.01
+250,48.06,2.18
+500,60.09,6.77
+750,108.86,9.03
+1000,118.95,13.46
+1250,167.19,17.22
+1500,181.43,20.71
+1750,212.05,25.90
+2000,241.61,29.10
+2250,264.30,35.67
+2500,300.73,39.14
+2750,311.89,49.91
+3000,360.36,52.14
+3250,370.41,59.88
+3500,411.37,63.35
+3750,431.41,69.61
+4000,472.29,74.94
+4250,493.95,80.83
+4500,532.47,86.04
+4750,550.05,91.45
+5000,593.53,98.17
