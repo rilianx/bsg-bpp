@@ -174,10 +174,10 @@ for c in CLASSES:
     for n in NS:
         g, m_ = gon[(c, n)], mah2[(c, n)]
         a, ta, _ = eq["T200"][(c, n)]
-        best = min(v for v in (10 * float(m_["CG"]), 10 * float(g["BRKGA_aNB"]), 10 * float(g["GVND"])))
+        vals = [round(a, 1), 10 * float(m_["CG"]), 10 * float(g["BRKGA_aNB"]), 10 * float(g["TS3"]), 10 * float(g["GVND"])]
+        best = min(vals)   # menor valor de la fila, incluido A (redondeado como se muestra)
         def cellf(v): return f"\\textbf{{{fnum(v)}}}" if abs(v - best) < 1e-9 else fnum(v)
-        rows.append(f"{c} & {n} & {fnum(budget_for(float(g['BRKGA_T200'])), 2)} & {fnum(ta, 2)} & {fnum(a)} & {cellf(10 * float(m_['CG']))} & {cellf(10 * float(g['BRKGA_aNB']))} & "
-                    f"{fnum(10 * float(g['TS3']))} & {cellf(10 * float(g['GVND']))}\\\\")
+        rows.append(f"{c} & {n} & {fnum(budget_for(float(g['BRKGA_T200'])), 2)} & {fnum(ta, 2)} & " + " & ".join(cellf(v) for v in vals) + "\\\\")
     if c != 8: rows.append("\\addlinespace[2pt]")
 write("v2_cells.tex", "\\begin{tabular}{@{}rrrrrrrrr@{}}\n\\toprule\nClass & $n$ & $T$ (s) & Time (s) & A & Mahvash & BRKGA & TS3 & GVND\\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
 
