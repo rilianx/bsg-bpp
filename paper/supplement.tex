@@ -1,0 +1,65 @@
+% Material suplementario del paper de bin packing 3D (BSG_BPP): anexos A a C. Se compila con make_submission.py.
+% Compilar: pdflatex main; bibtex main; pdflatex main; pdflatex main. La version Kindle se genera con make_kindle.py.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[section]{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit,backgrounds}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue]{hyperref}
+% tablas y figuras anchas se reducen al ancho del texto
+\usepackage{etoolbox}
+\usepackage{adjustbox}
+\BeforeBeginEnvironment{tabular}{\begin{adjustbox}{max width=\linewidth}}
+\AfterEndEnvironment{tabular}{\end{adjustbox}}
+\BeforeBeginEnvironment{tikzpicture}{\begin{adjustbox}{max width=\linewidth}}
+\AfterEndEnvironment{tikzpicture}{\end{adjustbox}}
+\newtheorem{proposition}{Proposition}
+\providecommand{\cfgA}{\textsc{A}}
+\providecommand{\cfgB}{\textsc{B}}
+\journal{European Journal of Operational Research}
+\emergencystretch=2em
+% referencias al manuscrito (main_labels.tex lo genera make_labels.py)
+\makeatletter
+\newcommand{\mref}[1]{\@ifundefined{main@#1}{\textbf{??}}{\csname main@#1\endcsname}}
+\makeatother
+\input{main_labels}
+
+\numberwithin{equation}{section}
+\numberwithin{proposition}{section}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Supplementary material for ``A single container loader with learned priorities for the three-dimensional bin packing problem''}
+\author[pucv]{Ignacio Araya}
+\author[pucv]{Nicol\'as Fuentes}
+\author[pucv]{Gonzalo Tello}
+\affiliation[pucv]{organization={Escuela de Ingenier\'ia Inform\'atica, Pontificia Universidad Cat\'olica de Valpara\'iso},
+  addressline={Avenida Brasil 2950},
+  city={Valpara\'iso},
+  country={Chile}}
+\begin{abstract}
+This document contains the material of the manuscript that is not central to its understanding: the details of the method and the parameter tuning (Appendix A), and additional tables (Appendix B).
+Sections, tables and equations of the manuscript are cited with their numbers in the manuscript.
+\end{abstract}
+\end{frontmatter}
+
+\appendix
+\input{appendix_method}
+\clearpage
+\input{appendix_tables}
+\FloatBarrier
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+\end{document}

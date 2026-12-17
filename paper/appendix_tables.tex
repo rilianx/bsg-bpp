@@ -3,7 +3,16 @@
 \label{app:tables}
 \setcounter{table}{0}
 
-This appendix collects the tables that support Section~\ref{sec:experiments-bpp}: the totals by class against the literature (Table~\ref{tab:e-lit}), the bins saved by the recombination in each set (Table~\ref{tab:e-sets}), the processors of the methods of the literature (Table~\ref{tab:e-machines}), the options of each configuration (Table~\ref{tab:e-commands}) and the results by class and size (Table~\ref{tab:e-cells}).
+This appendix collects the material that supports Section~\mref{sec:experiments-bpp}: details of the protocol and of the scaling of the times of the literature, the totals by class against the literature (Table~\ref{tab:e-lit}), the bins saved by the recombination in each set (Table~\ref{tab:e-sets}), the processors of the methods of the literature (Table~\ref{tab:e-machines}), the options of each configuration (Table~\ref{tab:e-commands}), the results of the industrial instances by cell (Table~\ref{tab:e-ind}), the contribution of the components on the industrial instances (Table~\ref{tab:e-ind-comp}), the cost of the support requirement (Table~\ref{tab:e-support}), the comparison with Croci et al.\ (Table~\ref{tab:e-lb}), the results by class and size (Table~\ref{tab:e-cells}).
+
+\paragraph{Times with one process}
+Running four instances at a time does not change the times. On the first instance of each size of classes 1 and 4--8 (24 instances, seed~1), run with one process at a time, the mean times of \cfgA{} with $T=14$~s and $T=100$~s and of the control S with $T=100$~s are within 1.1\% of those of the runs with four processes (ratios 1.005, 1.011 and 1.000), and the totals differ by at most one bin. The control S runs for about as long as \cfgA{}: 3.1 against 3.3~s for $T=4$~s, and 75 against 80~s for $T=100$~s, on the original instances.
+
+\paragraph{Scaling of the times of the literature}
+The times of the methods of the literature are scaled with the rule of three of Section~\mref{sec:e-setup}. The scaling of the time with rotations of \citet{Mahvash2018}, who do not give the model of their processor, uses the ratings of two Intel processors of 2.2~GHz, which gives 107 to 137~s.
+BRKGA evaluates its population in parallel with OpenMP, with an almost linear speed-up with the number of cores (Section~2.4 of \citet{Goncalves2013}), on a four-core processor, so its reported time is wall-clock time; the article does not say how many threads were used.
+On classes 1 and 4--8, BRKGA also finds its best solution after 6.3~s on average (Table~8 of \citet{Goncalves2013}), which is about 2.0~s of wall-clock time on our machine.
+The preprint of the same article \citep{Goncalves2012pre} reports a mean time to the best solution of 33.4~s on the same processor (10.8~s scaled, wall-clock).
 
 \begin{table}[!htbp]
 \centering
@@ -19,7 +28,7 @@ $^\ast$From the scaled wall-clock time of BRKGA to four times that time (one cor
 \centering
 \small\setlength{\tabcolsep}{4pt}
 \caption{Bins saved by the recombination: difference between the total of \cfgA{} and that of the squeaky wheel loop alone with the same time (A$-$S), for each set of instances and budget $T$; a negative value means that the recombination helps.
-$p$: Wilcoxon signed-rank test on the means per instance (three seeds); in bold, $p<0.05$. The sets are described in Section~\ref{sec:e-setup}.}
+$p$: Wilcoxon signed-rank test on the means per instance (three seeds); in bold, $p<0.05$. The sets are described in Section~\mref{sec:e-setup}.}
 \label{tab:e-sets}
 \input{../tables/v2_sets}
 \end{table}
@@ -27,7 +36,7 @@ $p$: Wilcoxon signed-rank test on the means per instance (three seeds); in bold,
 \begin{table}[!htbp]
 \centering
 \small\setlength{\tabcolsep}{4pt}
-\caption{Processors of the methods of the literature, PassMark single-thread rating $R$, times reported with fixed orientation (classes 1 and 4--8; for HGA-L, on the instances of Section~\ref{sec:e-large}) and times scaled to our machine ($t\,R/3741$). $^\ast$BRKGA evaluates its population in parallel (OpenMP, four cores): its reported time is wall-clock, and the range goes from the scaled time to four times that time (one core, linear speed-up). $^\ddagger$Range obtained from the mean CPU time that \citet{Mahvash2018} report with rotations on classes 1 and 4--8 (306~s; Intel, 2.2~GHz, model not given), scaled with the ratings of two Intel processors of 2.2~GHz, the Core i7-2670QM (1302) and the Xeon E5-2650 v4 (1678); it is an indication, since their time with fixed orientation is not reported.}
+\caption{Processors of the methods of the literature, PassMark single-thread rating $R$, times reported with fixed orientation (classes 1 and 4--8; for HGA-L, on the instances of Section~\mref{sec:e-large}) and times scaled to our machine ($t\,R/3741$). $^\ast$BRKGA evaluates its population in parallel (OpenMP, four cores): its reported time is wall-clock, and the range goes from the scaled time to four times that time (one core, linear speed-up). $^\ddagger$Range obtained from the mean CPU time that \citet{Mahvash2018} report with rotations on classes 1 and 4--8 (306~s; Intel, 2.2~GHz, model not given), scaled with the ratings of two Intel processors of 2.2~GHz, the Core i7-2670QM (1302) and the Xeon E5-2650 v4 (1678); it is an indication, since their time with fixed orientation is not reported.}
 \label{tab:e-machines}
 \resizebox{\textwidth}{!}{\input{../tables/v2_machines}}
 \end{table}
@@ -44,7 +53,7 @@ Configuration & Options\\
 \cfgA{} & \texttt{--budget $T$ --swo\_lim --kappa 1.5547 -t 0.0033 VCS --min\_fr 1.0 --max\_bl 997 --harvest 8 --harvest\_thr 0.8947}\\
 \cfgB{} & \texttt{--budget 30 --swo\_lim --support area --partition --kappa 1 -t 2 VCS --min\_fr 0.98 --max\_bl 500}\\
 Single construction & \cfgB{} with \texttt{--budget 30 --no\_swo --no\_improve}\\
-Rule comparison & \texttt{-T 20 -t 0.005 --harvest 10 --harvest\_thr 0.95 --milp 60} (Section~\ref{sec:e-mpv}), with the multiplicative rule or with \texttt{--swo\_lim}\\
+Rule comparison & \texttt{-T 20 -t 0.005 --harvest 10 --harvest\_thr 0.95 --milp 60} (Section~\mref{sec:e-mpv}), with the multiplicative rule or with \texttt{--swo\_lim}\\
 Large instances & \cfgB{} with \texttt{--rot}, without \texttt{--support area --partition}\\
 Load bearing & \cfgB{} with \texttt{--load\_bearing --max\_weight 2000} and \texttt{--rot\_z} or \texttt{--rot}\\
 Support criteria & \cfgB{} with \texttt{--support none}, \texttt{--min\_overlap 0.5}, \texttt{--min\_overlap 0.85} or \texttt{--support full}\\
@@ -52,7 +61,53 @@ Support criteria & \cfgB{} with \texttt{--support none}, \texttt{--min\_overlap 
 \end{tabular}
 \end{table}
 
-\paragraph{Results by class and size.}
+\begin{table}[!htbp]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Industrial instances: mean number of bins per instance in each cell (five instances) of class and number of boxes $n$, shown for $n\ge 500$; the sums are totals over the instances, and those for $n<500$ cover the cells of 50 to 200 boxes; ours is configuration \cfgB{} (mean of three seeds) and LCGA is \citet{Elhedhli2019}. The four classes are those of the generator of \citet{Elhedhli2019}, which differ in the distribution of the volumes of the boxes.
+The lower value of each pair is in bold. $^\dagger$Mean time per instance, with the time of LCGA scaled to our machine (608~s as reported).}
+\label{tab:e-ind}
+\input{../tables/v2_ind}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Contribution of the squeaky wheel loop on the 160 industrial instances (70\% support, three seeds): total bins for $n\ge 500$, for $n<500$ and over all instances (mean and standard deviation over the seeds), and mean time per instance.
+The construction is one run of the sequential BSG with the parameters of \cfgB{} ($\kappa=1$, $\tau=2$~s per bin), plus the recombination of its pool. Diff., better/worse and $p$ (Wilcoxon signed-rank test on the means per instance) compare \cfgB{} with the construction. LCGA: sums of the means per cell of \citet{Elhedhli2019}.}
+\label{tab:e-ind-comp}
+\input{../tables/v3_ind_comp}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Cost of the support requirement with configuration \cfgB{} ($T=30$~s, 160 industrial instances, three seeds), and support of the solutions of LCGA. Bins: total over the 160 instances (mean and standard deviation over the seeds); change with respect to the requirement of 70\%, in bins and in percentage.
+Mean support and boxes with at least 70\% support (``Boxes $\ge 70\%$''; support of a box: fraction of its base that rests on other boxes or on the floor) are measured on the solutions of the first seed; time: mean per instance.
+$^\S$Means over the 160 instances of the values that \citet{Elhedhli2019} report for each instance (their Tables A.1--A.4), with a tolerance of 5~mm in the heights; time scaled to our machine.}
+\label{tab:e-support}
+\resizebox{\textwidth}{!}{\input{../tables/v2_support}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Industrial instances of \citet{Croci2026} with 70\% support, load bearing and a weight limit of 2000~kg (30 instances): mean lower bound (LB) and mean pallets per instance for TBS (their Table~7) and for \cfgB{} (one run per instance), instances in which \cfgB{} is better and worse, $p$ (Wilcoxon signed-rank test), and mean time per instance. ``No LB'': \cfgB{} without the load bearing constraint, whose solutions violate it.
+$^\dagger$Times of TBS scaled to our processor ($R=2533$ for their AMD EPYC 7453; 42.5 and 60.4~s as reported).}
+\label{tab:e-lb}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Rotations & LB & TBS & \cfgB{} & No LB & Better/worse & $p$ & \multicolumn{2}{c}{Time (s)} \\
+\cmidrule(l){8-9}
+ & & & & & & & TBS$^\dagger$ & \cfgB{} \\
+\midrule
+Vertical axis & 13.73 & 20.73 & \textbf{16.37} & 14.80 & 30/0 & $1.4\cdot 10^{-6}$ & 28.8 & 33.0 \\
+Six orientations & 13.73 & 19.10 & \textbf{15.50} & 14.77 & 30/0 & $1.4\cdot 10^{-6}$ & 40.9 & 31.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results by class and size}
 Table~\ref{tab:e-cells} gives, for each class and size, the sum of the ten instances, with fixed orientation. Column A is the mean of three seeds of configuration \cfgA{} with $T$ equal to the scaled mean time that BRKGA needs for its 200 generations in that class and size
 (columns $T$ and Time: budget and mean time per instance, in seconds), rounded to one decimal; the totals of the main text are computed with unrounded values. The other columns are published values:
 \citet{Mahvash2018} (Table~2 of their article, column generation with a MILP; averages times ten), and, from Table~8 of \citet{Goncalves2013} (averages times ten),

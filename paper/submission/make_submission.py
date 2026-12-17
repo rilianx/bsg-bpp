@@ -3,9 +3,11 @@ r"""Arma los archivos para subir el paper a EJOR (Editorial Manager no acepta su
   out/source/  main.tex aplanado (todos los \input expandidos), references.bib, main.bbl, la figura y highlights.txt
   out/main_source.zip  lo mismo en un zip
   out/main.pdf, out/cover_letter.pdf
+  out/supplementary.pdf  material suplementario (anexos A a C; supplement.tex), que se sube aparte
+main.tex y supplement.tex se citan entre si con supp_labels.tex y main_labels.tex (los genera make_labels.py).
 Compila el main aplanado para comprobar que da el mismo PDF.
 uso: python3 make_submission.py   (desde paper/submission)"""
-import os, re, shutil, subprocess, zipfile
+import os, re, shutil, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAPER = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "out")
@@ -31,22 +33,51 @@ def run(cmd, cwd):
     subprocess.run(cmd, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def build(top, workdir, bib=True):
+    """aplana top (main.tex o supplement.tex) en workdir, lo compila y devuelve (pdf, problemas en el log)"""
+    os.makedirs(workdir, exist_ok=True)
+    stem = os.path.splitext(top)[0]
+    tex = expand(os.path.join(PAPER, top)).replace("{figures/croci_pallets}", "{croci_pallets}")
+    assert "\\input{" not in tex
+    open(os.path.join(workdir, stem + ".tex"), "w", encoding="utf-8").write(tex)
+    for f in ["references.bib", "highlights.txt", "figures/croci_pallets.pdf"]:
+        shutil.copy(os.path.join(PAPER, f), workdir)
+    run(["pdflatex", "-interaction=nonstopmode", stem], workdir)
+    run(["bibtex", stem], workdir)
+    run(["pdflatex", "-interaction=nonstopmode", stem], workdir)
+    run(["pdflatex", "-interaction=nonstopmode", stem], workdir)
+    log = open(os.path.join(workdir, stem + ".log"), encoding="latin-1").read()
+    return os.path.join(workdir, stem + ".pdf"), len(re.findall(r"undefined|^!", log, re.M))
+
+
+def labels(workdir, aux_stem, prefix, dest):
+    """actualiza el archivo de etiquetas; devuelve True si cambio"""
+    path = os.path.join(PAPER, dest)
+    old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+    subprocess.run([sys.executable, os.path.join(PAPER, "make_labels.py"),
+                    os.path.join(workdir, aux_stem + ".aux"), prefix, path], stdout=subprocess.DEVNULL)
+    return old != open(path, encoding="utf-8").read()
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(SRC)
-    tex = expand(os.path.join(PAPER, "main.tex"))
-    tex = tex.replace("{figures/croci_pallets}", "{croci_pallets}")
-    assert "\\input{" not in tex
-    open(os.path.join(SRC, "main.tex"), "w", encoding="utf-8").write(tex)
-    for f in ["references.bib", "highlights.txt", "figures/croci_pallets.pdf"]:
-        shutil.copy(os.path.join(PAPER, f), SRC)
-    for _ in range(1):
-        run(["pdflatex", "-interaction=nonstopmode", "main"], SRC)
-        run(["bibtex", "main"], SRC)
-        run(["pdflatex", "-interaction=nonstopmode", "main"], SRC)
-        run(["pdflatex", "-interaction=nonstopmode", "main"], SRC)
-    log = open(os.path.join(SRC, "main.log"), encoding="latin-1").read()
-    bad = len(re.findall(r"undefined|^!", log, re.M))
+    SUPP = os.path.join(OUT, "supp_build")
+    for f in ["supp_labels.tex", "main_labels.tex"]:       # etiquetas de arranque si no existen
+        if not os.path.exists(os.path.join(PAPER, f)):
+            open(os.path.join(PAPER, f), "w").write("")
+    for _ in range(3):                                    # manuscrito y suplemento se citan entre si
+        shutil.rmtree(SUPP, ignore_errors=True)
+        supp_pdf, supp_bad = build("supplement.tex", SUPP)
+        changed = labels(SUPP, "supplement", "supp", "supp_labels.tex")
+        shutil.rmtree(SRC, ignore_errors=True)
+        main_pdf, main_bad = build("main.tex", SRC)
+        changed = labels(SRC, "main", "main", "main_labels.tex") or changed
+        if not changed:
+            break
+    shutil.copy(supp_pdf, os.path.join(OUT, "supplementary.pdf"))
+    shutil.rmtree(SUPP, ignore_errors=True)
+    bad = main_bad
     shutil.copy(os.path.join(SRC, "main.pdf"), os.path.join(OUT, "main.pdf"))
     keep = ["main.tex", "references.bib", "main.bbl", "croci_pallets.pdf", "highlights.txt"]
     for f in os.listdir(SRC):
@@ -60,6 +91,7 @@ def main():
         if f.startswith("cover_letter.") and not f.endswith(".pdf"):
             os.remove(os.path.join(OUT, f))
     print("main aplanado: %d problemas en el log (undefined o errores)" % bad)
+    print("suplemento: %d problemas en el log" % supp_bad)
     print("listo:", sorted(os.listdir(OUT)), sorted(os.listdir(SRC)))
 
 
