@@ -482,7 +482,7 @@ instances with the distribution of the benchmark of \citet{Martello2000} for \cf
 ranked first, so \cfgB{} is that configuration. The two tunings point in opposite directions: on the benchmark of \citet{Martello2000} irace chose $\tau=3.3$~ms, near the lower end of the range, preferring many quick constructions to a better load of each bin,
 whereas with many boxes per bin it chose the upper end (2~s). The method is implemented in C++ on the
 Metasolver framework, with HiGHS 1.15.1 \citep{Huangfu2018} as the LP and MILP solver.
-% Seccion de experimentos del paper de bin packing 3D (BSG_BPP), version con una configuracion por tipo de benchmark (plan v2).
+﻿% Seccion de experimentos del paper de bin packing 3D (BSG_BPP), version con una configuracion por tipo de benchmark (plan v2).
 % Las tablas tables/v2_*.tex las genera tools/analysis/make_tables_v2.py desde los resultados.
 % Version para EJOR (35 paginas): las tablas de componentes industriales y de coste del apoyo, la figura de pallets y los detalles
 % del escalado de tiempos estan en el material suplementario (appendix_tables.tex).
@@ -660,7 +660,7 @@ As in Section~\ref{sec:e-large}, the first construction already exceeds the sear
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.66\textwidth]{croci_pallets}
+\includegraphics[width=\textwidth]{croci_pallets}
 \caption{The pallets of instance 178455 of \citet{Croci2026} (2232 boxes, rotations about the vertical axis), sorted by the fraction of their volume occupied by boxes, shown below each pallet. Top: \cfgB{} with load bearing and the weight limit. Bottom: the solution that \citet{Croci2026} publish for TBS (21 pallets).}
 \label{fig:e-lb}
 \end{figure}
