@@ -4,7 +4,8 @@ lugar. Ejecutar despues de cada cambio de main.tex: python3 make_kindle.py"""
 import os, re
 d = os.path.dirname(os.path.abspath(__file__))
 s = open(os.path.join(d, "main.tex"), encoding="utf-8").read()
-s = s.replace("\\documentclass[preprint,12pt,authoryear]{elsarticle}", "\\documentclass[preprint,10pt,authoryear]{elsarticle}", 1)
+s, k = re.subn(r"\\documentclass\[[^\]]*\]\{elsarticle\}", lambda m: "\\documentclass[preprint,10pt,authoryear]{elsarticle}", s, count=1)
+assert k == 1, "documentclass line not found in main.tex"
 pre = r"""\usepackage[paperwidth=11cm,paperheight=15cm,margin=4mm,includeheadfoot,headheight=0pt,footskip=4mm]{geometry}
 \setlength{\parindent}{1em}\sloppy
 % flotantes donde se declaran (en paginas chicas se acumulan al final)

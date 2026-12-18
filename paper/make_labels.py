@@ -22,6 +22,7 @@ def parse(aux):
             g, _ = group(line, m.end() - 1)           # {{num}{page}...}
             num, _ = group(g, 0)
             num = re.sub(r"\\relax|\\protect|\\hbox|\\[a-zA-Z]+\s?", "", num).strip()
+            num = re.sub(r"\s+~", "~", num)                 # elsarticle escribe "Appendix ~A"
             out[m.group(1)] = num
     return out
 

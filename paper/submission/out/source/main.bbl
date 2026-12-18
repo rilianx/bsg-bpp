@@ -1,4 +1,4 @@
-\begin{thebibliography}{47}
+\begin{thebibliography}{35}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -12,25 +12,6 @@
 \providecommand{\bibinfo}[2]{#2}
 \ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
 %Type = Article
-\bibitem[{Ali et~al.(2022)Ali, Ramos, Carravilla and Oliveira}]{Ali2022}
-\bibinfo{author}{Ali, S.}, \bibinfo{author}{Ramos, A.G.},
-  \bibinfo{author}{Carravilla, M.A.}, \bibinfo{author}{Oliveira, J.F.},
-  \bibinfo{year}{2022}.
-\newblock \bibinfo{title}{On-line three-dimensional packing problems: a review
-  of off-line and on-line solution approaches}.
-\newblock \bibinfo{journal}{Computers \& Industrial Engineering}
-  \bibinfo{volume}{168}, \bibinfo{pages}{108122}.
-\newblock \DOIprefix\doi{10.1016/j.cie.2022.108122}.
-%Type = Article
-\bibitem[{Ananno and Ribeiro(2024)}]{Ananno2024}
-\bibinfo{author}{Ananno, A.A.}, \bibinfo{author}{Ribeiro, L.},
-  \bibinfo{year}{2024}.
-\newblock \bibinfo{title}{A multi-heuristic algorithm for multi-container 3-{D}
-  bin packing problem optimization using real world constraints}.
-\newblock \bibinfo{journal}{IEEE Access} \bibinfo{volume}{12},
-  \bibinfo{pages}{42105--42130}.
-\newblock \DOIprefix\doi{10.1109/ACCESS.2024.3378063}.
-%Type = Article
 \bibitem[{Araya et~al.(2017)Araya, Guerrero and Nu{\~n}ez}]{Araya2017}
 \bibinfo{author}{Araya, I.}, \bibinfo{author}{Guerrero, K.},
   \bibinfo{author}{Nu{\~n}ez, E.}, \bibinfo{year}{2017}.
@@ -39,15 +20,6 @@
 \newblock \bibinfo{journal}{Computers \& Operations Research}
   \bibinfo{volume}{82}, \bibinfo{pages}{27--35}.
 \newblock \DOIprefix\doi{10.1016/j.cor.2017.01.002}.
-%Type = Article
-\bibitem[{Araya et~al.(2020)Araya, Moyano and Sanchez}]{Araya2020}
-\bibinfo{author}{Araya, I.}, \bibinfo{author}{Moyano, M.},
-  \bibinfo{author}{Sanchez, C.}, \bibinfo{year}{2020}.
-\newblock \bibinfo{title}{A beam search algorithm for the biobjective container
-  loading problem}.
-\newblock \bibinfo{journal}{European Journal of Operational Research}
-  \bibinfo{volume}{286}, \bibinfo{pages}{417--431}.
-\newblock \DOIprefix\doi{10.1016/j.ejor.2020.03.040}.
 %Type = Article
 \bibitem[{Araya and Riff(2014)}]{Araya2014}
 \bibinfo{author}{Araya, I.}, \bibinfo{author}{Riff, M.C.},
@@ -76,26 +48,6 @@
   \bibinfo{volume}{38}, \bibinfo{pages}{1035--1044}.
 \newblock \DOIprefix\doi{10.1016/j.cor.2010.10.005}.
 %Type = Article
-\bibitem[{Calzavara et~al.(2025)Calzavara, Iori, Locatelli, Moreira and
-  Silveira}]{Calzavara2025}
-\bibinfo{author}{Calzavara, G.}, \bibinfo{author}{Iori, M.},
-  \bibinfo{author}{Locatelli, M.}, \bibinfo{author}{Moreira, M.C.O.},
-  \bibinfo{author}{Silveira, T.}, \bibinfo{year}{2025}.
-\newblock \bibinfo{title}{Mathematical models and heuristic algorithms for
-  pallet building problems with practical constraints}.
-\newblock \bibinfo{journal}{Annals of Operations Research}
-  \bibinfo{volume}{350}, \bibinfo{pages}{5--36}.
-\newblock \DOIprefix\doi{10.1007/s10479-021-04349-w}.
-%Type = Article
-\bibitem[{de~Carvalho and Elhedhli(2022)}]{deCarvalho2022}
-\bibinfo{author}{de~Carvalho, P.R.V.}, \bibinfo{author}{Elhedhli, S.},
-  \bibinfo{year}{2022}.
-\newblock \bibinfo{title}{A data-driven approach for mixed-case palletization
-  with support}.
-\newblock \bibinfo{journal}{Optimization and Engineering} \bibinfo{volume}{23},
-  \bibinfo{pages}{1587--1610}.
-\newblock \DOIprefix\doi{10.1007/s11081-021-09673-5}.
-%Type = Article
 \bibitem[{Che et~al.(2011)Che, Huang, Lim and Zhu}]{Che2011}
 \bibinfo{author}{Che, C.H.}, \bibinfo{author}{Huang, W.}, \bibinfo{author}{Lim,
   A.}, \bibinfo{author}{Zhu, W.}, \bibinfo{year}{2011}.
@@ -104,15 +56,6 @@
 \newblock \bibinfo{journal}{European Journal of Operational Research}
   \bibinfo{volume}{214}, \bibinfo{pages}{501--511}.
 \newblock \DOIprefix\doi{10.1016/j.ejor.2011.04.017}.
-%Type = Article
-\bibitem[{Crainic et~al.(2008)Crainic, Perboli and Tadei}]{Crainic2008}
-\bibinfo{author}{Crainic, T.G.}, \bibinfo{author}{Perboli, G.},
-  \bibinfo{author}{Tadei, R.}, \bibinfo{year}{2008}.
-\newblock \bibinfo{title}{Extreme point-based heuristics for three-dimensional
-  bin packing}.
-\newblock \bibinfo{journal}{INFORMS Journal on Computing} \bibinfo{volume}{20},
-  \bibinfo{pages}{368--384}.
-\newblock \DOIprefix\doi{10.1287/ijoc.1070.0250}.
 %Type = Article
 \bibitem[{Crainic et~al.(2009)Crainic, Perboli and Tadei}]{Crainic2009}
 \bibinfo{author}{Crainic, T.G.}, \bibinfo{author}{Perboli, G.},
@@ -133,15 +76,6 @@
 \newblock \bibinfo{journal}{European Journal of Operational Research}
   \bibinfo{volume}{332}, \bibinfo{pages}{31--51}.
 \newblock \DOIprefix\doi{10.1016/j.ejor.2025.11.037}.
-%Type = Article
-\bibitem[{Dell'Amico and Magnani(2021)}]{DellAmico2021}
-\bibinfo{author}{Dell'Amico, M.}, \bibinfo{author}{Magnani, M.},
-  \bibinfo{year}{2021}.
-\newblock \bibinfo{title}{Solving a real-life distributor's pallet loading
-  problem}.
-\newblock \bibinfo{journal}{Mathematical and Computational Applications}
-  \bibinfo{volume}{26}, \bibinfo{pages}{53}.
-\newblock \DOIprefix\doi{10.3390/mca26030053}.
 %Type = Article
 \bibitem[{Eley(2003)}]{Eley2003}
 \bibinfo{author}{Eley, M.}, \bibinfo{year}{2003}.
@@ -231,14 +165,6 @@
   \bibinfo{volume}{10}, \bibinfo{pages}{119--142}.
 \newblock \DOIprefix\doi{10.1007/s12532-017-0130-5}.
 %Type = Article
-\bibitem[{Ivancic et~al.(1989)Ivancic, Mathur and Mohanty}]{Ivancic1989}
-\bibinfo{author}{Ivancic, N.}, \bibinfo{author}{Mathur, K.},
-  \bibinfo{author}{Mohanty, B.R.}, \bibinfo{year}{1989}.
-\newblock \bibinfo{title}{An integer programming based heuristic approach to
-  the three-dimensional packing problem}.
-\newblock \bibinfo{journal}{Journal of Manufacturing and Operations Management}
-  \bibinfo{volume}{2}, \bibinfo{pages}{268--298}.
-%Type = Article
 \bibitem[{Joslin and Clements(1999)}]{Joslin1999}
 \bibinfo{author}{Joslin, D.E.}, \bibinfo{author}{Clements, D.P.},
   \bibinfo{year}{1999}.
@@ -255,13 +181,6 @@
 \newblock \bibinfo{journal}{Expert Systems with Applications}
   \bibinfo{volume}{39}, \bibinfo{pages}{4292--4305}.
 \newblock \DOIprefix\doi{10.1016/j.eswa.2011.09.103}.
-%Type = Inproceedings
-\bibitem[{Lim and Zhang(2005)}]{LimZhang2005}
-\bibinfo{author}{Lim, A.}, \bibinfo{author}{Zhang, X.}, \bibinfo{year}{2005}.
-\newblock \bibinfo{title}{The container loading problem}, in:
-  \bibinfo{booktitle}{Proceedings of the 2005 ACM Symposium on Applied
-  Computing}, pp. \bibinfo{pages}{913--917}.
-\newblock \DOIprefix\doi{10.1145/1066677.1066888}.
 %Type = Article
 \bibitem[{Lodi et~al.(2002)Lodi, Martello and Vigo}]{Lodi2002}
 \bibinfo{author}{Lodi, A.}, \bibinfo{author}{Martello, S.},
@@ -309,13 +228,6 @@
 \newblock \bibinfo{journal}{INFORMS Journal on Computing} \bibinfo{volume}{18},
   \bibinfo{pages}{71--85}.
 \newblock \DOIprefix\doi{10.1287/ijoc.1040.0089}.
-%Type = Inproceedings
-\bibitem[{Pan et~al.(2023)Pan, Chen and Lin}]{Pan2023}
-\bibinfo{author}{Pan, Y.}, \bibinfo{author}{Chen, Y.}, \bibinfo{author}{Lin,
-  F.}, \bibinfo{year}{2023}.
-\newblock \bibinfo{title}{Adjustable robust reinforcement learning for online
-  {3D} bin packing}, in: \bibinfo{booktitle}{Advances in Neural Information
-  Processing Systems 36}, pp. \bibinfo{pages}{51926--51954}.
 %Type = Article
 \bibitem[{Parre{\~n}o et~al.(2010)Parre{\~n}o, Alvarez-Valdes, Oliveira and
   Tamarit}]{Parreno2010}
@@ -379,25 +291,6 @@
 \bibinfo{author}{Wolsey, L.A.}, \bibinfo{year}{1998}.
 \newblock \bibinfo{title}{Integer Programming}.
 \newblock \bibinfo{publisher}{Wiley}.
-%Type = Inproceedings
-\bibitem[{Zhao et~al.(2021)Zhao, She, Zhu, Yang and Xu}]{Zhao2021}
-\bibinfo{author}{Zhao, H.}, \bibinfo{author}{She, Q.}, \bibinfo{author}{Zhu,
-  C.}, \bibinfo{author}{Yang, Y.}, \bibinfo{author}{Xu, K.},
-  \bibinfo{year}{2021}.
-\newblock \bibinfo{title}{Online {3D} bin packing with constrained deep
-  reinforcement learning}, in: \bibinfo{booktitle}{Proceedings of the AAAI
-  Conference on Artificial Intelligence}, pp. \bibinfo{pages}{741--749}.
-\newblock \DOIprefix\doi{10.1609/aaai.v35i1.16155}.
-%Type = Article
-\bibitem[{Zhao et~al.(2016)Zhao, Bennell, Bekta{\c{s}} and Dowsland}]{Zhao2016}
-\bibinfo{author}{Zhao, X.}, \bibinfo{author}{Bennell, J.A.},
-  \bibinfo{author}{Bekta{\c{s}}, T.}, \bibinfo{author}{Dowsland, K.},
-  \bibinfo{year}{2016}.
-\newblock \bibinfo{title}{A comparative review of {3D} container loading
-  algorithms}.
-\newblock \bibinfo{journal}{International Transactions in Operational Research}
-  \bibinfo{volume}{23}, \bibinfo{pages}{287--320}.
-\newblock \DOIprefix\doi{10.1111/itor.12094}.
 %Type = Article
 \bibitem[{Zhu et~al.(2012a)Zhu, Huang and Lim}]{Zhu2012CG}
 \bibinfo{author}{Zhu, W.}, \bibinfo{author}{Huang, W.}, \bibinfo{author}{Lim,

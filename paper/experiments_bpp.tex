@@ -10,7 +10,7 @@
 
 Section~\ref{sec:e-setup} describes the setup, Section~\ref{sec:e-mpv} compares the method with the literature on the
 benchmark of \citet{Martello2000}, and Sections~\ref{sec:e-ind}--\ref{sec:e-lb} apply it to industrial instances with vertical support, to large instances and to instances with load bearing.
-Additional tables are in Supplementary~\sref{app:tables}.
+Tables and sections numbered with an S are in the supplementary material.
 
 \subsection{Experimental setup}
 \label{sec:e-setup}
@@ -31,19 +31,19 @@ of \cfgA{} without the harvest or the recombination, with a limit of $0.81\,T$, 
 
 \paragraph{Machine and protocol}
 The experiments ran on an Intel Core i5-14400 under Windows 11, four runs at a time with one thread each; times are
-wall-clock and include the generation of blocks (running four instances at a time does not change them; Supplementary~\sref{app:tables}). Unless stated otherwise, each configuration is run with three seeds; we report the total
+wall-clock and include the generation of blocks (running four instances at a time does not change them). Unless stated otherwise, each configuration is run with three seeds; we report the total
 number of bins over a set (mean and standard deviation over the seeds) and compare configurations by the two-sided Wilcoxon signed-rank test on the means per instance,
 without correction for multiplicity. The tests are exploratory: we interpret only the effects that repeat in several samples. The method
 was developed on the original instances of classes 1 and 4--8, and its parameters tuned on the development set (for \cfgB{}, on instances built by resampling the boxes of the industrial instances, so they are not independent of them; the instances of \citet{Feng2015} serve as an untuned check).
 The blind set served as a validation set, and no parameter was tuned on it. Classes 2 and 3 took no part in any decision and are the only test set.
-An independent program checked every solution for containment, overlap, completeness and, when required, support, load bearing and weight (options in Table~\sref{tab:e-commands}).
+An independent program checked every solution for containment, overlap, completeness and, when required, support, load bearing and weight.
 
 \paragraph{Literature}
 We compare with the totals published by \citet{Mahvash2018} (column generation), \citet{Goncalves2013} (BRKGA, together
 with GVND and the other methods of their Table~8), \citet{Zhu2012SD} (space defragmentation, SD), \citet{Elhedhli2019} (column generation over layers, LCGA) and \citet{Feng2015} (HGA-L; on the benchmark of \citet{Martello2000} they use instances that they generated, so we do not compare with them there).
 Only \citet{Croci2026} publish results per instance on the instances that we use; the other comparisons are by cells or totals.
 We scale the times of the methods to our machine with a rule of three on the single-thread rating of PassMark \citep{PassMark}: a time $t$ measured on a processor of rating $R$ is reported as $t\,R/3741$ seconds,
-where 3741 is the rating of ours (Table~\sref{tab:e-machines}). The scaling is approximate: the times of GVND and SD are time limits, \citet{Mahvash2018} report no time with fixed orientation, and for BRKGA, which evaluates its population in parallel, we give a range from its scaled wall-clock time to four times that time (one core, with a linear speed-up).
+where 3741 is the rating of ours. The scaling is approximate: the times of GVND and SD are time limits, \citet{Mahvash2018} report no time with fixed orientation, and for BRKGA, which evaluates its population in parallel, we give a range from its scaled wall-clock time to four times that time (one core, with a linear speed-up).
 A preprint of BRKGA \citep{Goncalves2012pre} reports 7253 bins on classes 1 and 4--8 and 9772 on the eight classes, with 300 generations instead of 200; we compare with the published article.
 
 \begin{table}[!t]
@@ -51,7 +51,7 @@ A preprint of BRKGA \citep{Goncalves2012pre} reports 7253 bins on classes 1 and 
 \small\setlength{\tabcolsep}{3.5pt}
 \caption{Total bins on the benchmark of \citet{Martello2000}, on classes 1 and 4--8 and on the eight classes (Cl.~1--8), with fixed orientation and with rotations; a dash means that no value is reported.
 Time: mean per instance on classes 1 and 4--8, scaled to our machine; for GVND and SD it is the time limit.
-Ours: \cfgA{}, mean over three seeds (standard deviation on classes 1 and 4--8) and mean time. $^\ast$From the scaled wall-clock time to four times that time (one core, linear speed-up). $^\ddagger$Mean CPU time with rotations of \citet{Mahvash2018} (306~s; model not given), scaled as in Table~\sref{tab:e-machines}. With rotations BRKGA is omitted: its averages are below the lower bound of \citet{Mahvash2018} in three cells.}
+Ours: \cfgA{}, mean over three seeds (standard deviation on classes 1 and 4--8) and mean time. $^\ast$From the scaled wall-clock time to four times that time (one core, linear speed-up). $^\ddagger$Mean CPU time with rotations of \citet{Mahvash2018} (306~s; model not given), scaled as in Section~\ref{sec:e-setup}. With rotations BRKGA is omitted: its averages are below the lower bound of \citet{Mahvash2018} in three cells.}
 \label{tab:e-scaled}
 \input{../tables/v2_scaled}
 \end{table}
@@ -81,7 +81,7 @@ diff., better/worse and $p$ (Wilcoxon test on the means per instance) compare ea
 \end{table}
 
 Table~\ref{tab:e-ablation} adds the components one at a time with $T=14$~s. Guiding BSG by $v^{1.55}$ instead of the volume saves 189.0 bins in a single construction (better in 147 instances, worse in 8), and the squeaky wheel loop saves 119.3 more
-without worsening any instance. The recombination saves 4.3 bins ($p=0.027$, an indication under our protocol) and the harvest changes the total by 0.3 bins ($p=1.00$). The gain of the recombination with the harvest is clear only with the shortest budget: against the loop alone run for the same time, it saves 6.7 bins with $T=4$~s ($p=0.0035$) and 4.7 with $T=14$~s ($p=0.029$) on classes 1 and 4--8, and at most 3 bins, with $p>0.05$, with larger budgets, on classes 2 and 3 and on the blind set (Table~\sref{tab:e-sets} in Supplementary~\sref{app:tables}).
+without worsening any instance. The recombination saves 4.3 bins ($p=0.027$, an indication under our protocol) and the harvest changes the total by 0.3 bins ($p=1.00$). The gain of the recombination with the harvest is clear only with the shortest budget: against the loop alone run for the same time, it saves 6.7 bins with $T=4$~s ($p=0.0035$) and 4.7 with $T=14$~s ($p=0.029$) on classes 1 and 4--8, and at most 3 bins, with $p>0.05$, with larger budgets, on classes 2 and 3 and on the blind set (Table~\sref{tab:e-sets}).
 It costs little time: in 80 to 87\% of the runs with fixed orientation it ends at once, because the incumbent is at the lower bound or the first LP proves that the pool holds no better solution, and the MILP improves the incumbent in at most 2.9\%.
 
 \subsection{Industrial instances with vertical support}

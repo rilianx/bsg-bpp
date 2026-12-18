@@ -1,4 +1,4 @@
-% Material suplementario del paper de bin packing 3D (BSG_BPP): anexos A a C. Se compila con make_submission.py.
+% Material suplementario del paper de bin packing 3D (BSG_BPP): secciones S1 y S2. Se compila con make_submission.py.
 % Compilar: pdflatex main; bibtex main; pdflatex main; pdflatex main. La version Kindle se genera con make_kindle.py.
 \documentclass[preprint,12pt,authoryear]{elsarticle}
 \usepackage[T1]{fontenc}
@@ -50,12 +50,16 @@
   city={Valpara\'iso},
   country={Chile}}
 \begin{abstract}
-This document contains the material of the manuscript that is not central to its understanding: the details of the method and the parameter tuning (Appendix A), and additional tables (Appendix B).
-Sections, tables and equations of the manuscript are cited with their numbers in the manuscript.
+This document contains the material of the manuscript that is not central to its understanding: the details of the method and the parameter tuning (Section S1), and additional tables (Section S2).
+Sections, tables, algorithms and equations of this document are numbered with an S; those without it are those of the manuscript.
 \end{abstract}
 \end{frontmatter}
 
-\appendix
+% numeracion S para no confundir con las secciones, tablas y algoritmos del manuscrito
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
 \input{appendix_method}
 \clearpage
 \input{appendix_tables}

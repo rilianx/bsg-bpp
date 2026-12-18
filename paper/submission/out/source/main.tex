@@ -34,24 +34,24 @@
 \newcommand{\sref}[1]{\@ifundefined{supp@#1}{\textbf{??}}{\csname supp@#1\endcsname}}
 \makeatother
 % generado por make_labels.py a partir de supplement.aux; no editar a mano
-\expandafter\def\csname supp@alg:recombine\endcsname{1}
-\expandafter\def\csname supp@app:bsg\endcsname{Appendix~A.1}
-\expandafter\def\csname supp@app:cost\endcsname{Appendix~A.2}
-\expandafter\def\csname supp@app:lbimpl\endcsname{Appendix~A.3}
-\expandafter\def\csname supp@app:method\endcsname{Appendix~A}
-\expandafter\def\csname supp@app:recombine\endcsname{Appendix~A.5}
-\expandafter\def\csname supp@app:tables\endcsname{Appendix~B}
-\expandafter\def\csname supp@app:tuning\endcsname{Appendix~A.4}
-\expandafter\def\csname supp@eq:vcs\endcsname{A.1}
-\expandafter\def\csname supp@tab:e-cells\endcsname{B.9}
-\expandafter\def\csname supp@tab:e-commands\endcsname{B.4}
-\expandafter\def\csname supp@tab:e-ind\endcsname{B.5}
-\expandafter\def\csname supp@tab:e-ind-comp\endcsname{B.6}
-\expandafter\def\csname supp@tab:e-lb\endcsname{B.8}
-\expandafter\def\csname supp@tab:e-lit\endcsname{B.1}
-\expandafter\def\csname supp@tab:e-machines\endcsname{B.3}
-\expandafter\def\csname supp@tab:e-sets\endcsname{B.2}
-\expandafter\def\csname supp@tab:e-support\endcsname{B.7}
+\expandafter\def\csname supp@alg:recombine\endcsname{S1}
+\expandafter\def\csname supp@app:bsg\endcsname{S1.1}
+\expandafter\def\csname supp@app:cost\endcsname{S1.2}
+\expandafter\def\csname supp@app:lbimpl\endcsname{S1.3}
+\expandafter\def\csname supp@app:method\endcsname{S1}
+\expandafter\def\csname supp@app:recombine\endcsname{S1.5}
+\expandafter\def\csname supp@app:tables\endcsname{S2}
+\expandafter\def\csname supp@app:tuning\endcsname{S1.4}
+\expandafter\def\csname supp@eq:vcs\endcsname{S1.1}
+\expandafter\def\csname supp@tab:e-cells\endcsname{S9}
+\expandafter\def\csname supp@tab:e-commands\endcsname{S4}
+\expandafter\def\csname supp@tab:e-ind\endcsname{S5}
+\expandafter\def\csname supp@tab:e-ind-comp\endcsname{S6}
+\expandafter\def\csname supp@tab:e-lb\endcsname{S8}
+\expandafter\def\csname supp@tab:e-lit\endcsname{S1}
+\expandafter\def\csname supp@tab:e-machines\endcsname{S3}
+\expandafter\def\csname supp@tab:e-sets\endcsname{S2}
+\expandafter\def\csname supp@tab:e-support\endcsname{S7}
 
 \begin{document}
 
@@ -167,7 +167,7 @@ as a stopping rule and for fixing columns, and an evaluation on the benchmark of
 
 \paragraph{Single container loading and sequential loading}
 The loading of one bin is the single container loading problem, for which tree search methods are
-among the best performing \citep{Fanslau2010,Zhu2012,Araya2014,Araya2017,Guesser2026}; Loading the containers one at a time with an algorithm for one container is the usual approach to the multiple
+among the best performing \citep{Fanslau2010,Zhu2012,Araya2014,Araya2017,Guesser2026}. Loading the containers one at a time with an algorithm for one container is the usual approach to the multiple
 container loading problem \citep{Eley2003,Lim2012}; in the 3D-BPP it is the heuristic H2 of
 \citet{Martello2000}. Its main weakness is that large or awkward boxes are often left to the
 end, with poor utilisation in the last containers \citep{Eley2003}.
@@ -222,7 +222,7 @@ $\lceil \sum_t d_t v_t/(LWH)\rceil$ and the bounds $L_1$ and $L_2$ of \citet{Mar
 to the boxes that cannot be placed side by side in two of the dimensions, and $L_2$ adds a volume term for the other boxes. With
 rotations we use the continuous bound. The lower bound, denoted $\mathrm{LB}$, is used only to stop the search
 early and to report gaps. Our implementation of $L_2$ admits in the volume term a slightly larger set of boxes than
-\citet{Martello2000}; Appendix~\ref{app:lb} shows that the bound remains valid.
+\citet{Martello2000}; \ref{app:lb} shows that the bound remains valid.
 % Seccion "Method" (version recortada para EJOR: 11 pt, 1.5 de interlineado, 35 paginas).
 % Requiere en el preambulo de main.tex: \usepackage{amssymb,amsthm,tikz}, \usetikzlibrary{arrows.meta,fit,backgrounds}
 % y \newtheorem{proposition}{Proposition}. Configuraciones A (Martello) y B (industrial): macros \cfgA y \cfgB.
@@ -312,7 +312,7 @@ Each bin is loaded by BSG, a beam search guided by a greedy algorithm \citep{Ara
 The blocks that fit in a free space are ranked with the evaluation function VCS of \citet{Araya2017}, in which we replace the volume of a block by its profit,
 the sum of the profits $p_t$ of its boxes (Section~\ref{sec:m-construct}). The greedy algorithm places the best ranked block until no space can hold one; the beam search
 branches on the best ranked blocks, evaluates each child by its greedy completion and returns the best load found, and it is repeated with increasing beam width
-until its time limit (details and parameters in Supplementary~\sref{app:bsg} and Table~\ref{tab:params}).
+until its time limit (details in Section~\sref{app:bsg} of the supplementary material; parameters in Table~\ref{tab:params}).
 We write $\textsc{LoadBin}(R,p,\tau)$ for one such search of $\tau$ seconds over the unplaced boxes $R\subseteq B$ with profits $p$; it returns a non-empty load $\ell\subseteq R$ when some box fits, its pattern
 $a$ and the positions of its boxes. The time $\tau$ excludes the generation of the blocks (about two milliseconds per call).
 
@@ -420,7 +420,7 @@ $r_j\le U-z$, which gives (ii).
 
 Part (ii) is reduced-cost fixing \citep{Wolsey1998}. The proposition refers to the columns of the pool only, so $\lceil z\rceil$ bounds what the pool can offer, not the optimum.
 
-The procedure (Supplementary Algorithm~\sref{alg:recombine}) starts from the incumbent $S^*$ and looks for a solution with at most $U=|S^*|-1$ bins. If $\lceil z\rceil\ge|S^*|$, part (i) shows that the pool holds no better solution and
+The procedure starts from the incumbent $S^*$ and looks for a solution with at most $U=|S^*|-1$ bins. If $\lceil z\rceil\ge|S^*|$, part (i) shows that the pool holds no better solution and
 the MILP is not solved (Section~\ref{sec:e-ablation} reports how often this happens). Otherwise the columns with $r_j>U-z$ are removed by part (ii), and the mixed-integer linear program (MILP) is solved on the rest plus the columns of $S^*$, which give it a feasible starting point.
 The repair step takes $x_j$ copies of the load of every pattern $j$ and, for each type with a surplus $e_t=\sum_j a_{tj}x_j-d_t>0$, removes $e_t$ boxes from the
 copies that come last in a fixed order, discarding the loads that become empty; removing a box cannot create an overlap, but it can leave a box without the support below it, which is why vertical support uses the partitioning model.
@@ -443,7 +443,7 @@ With the support requirement of Section~\ref{sec:problem}, one sub-block is stac
 and a block placed above the floor is accepted only if every box of its bottom layer has at least 70\% of its base area resting on the top faces of the boxes below. The check is made when a block is placed,
 so every load satisfies it, and the recombination uses the partitioning model.
 The load bearing constraint is also enforced inside BSG: a block is generated only if none of its boxes is overloaded, and it is placed only if, once its weight is propagated down through the boxes already in the bin, no box exceeds its capacity;
-blocks heavier than the remaining weight limit are not considered (Supplementary~\sref{app:lbimpl}).
+blocks heavier than the remaining weight limit are not considered (Section~\sref{app:lbimpl}).
 
 \subsection{Parameters and configurations}
 \label{sec:m-params}
@@ -477,7 +477,7 @@ Maximum number of blocks & $N_{\max}$ & $[500,20000]$ & 997 & 500\\
 
 We tuned them with irace \citep{LopezIbanez2016}, with the number of bins as cost, on instances that are not reported: 240 generated
 instances with the distribution of the benchmark of \citet{Martello2000} for \cfgA{}, and 64 instances built by resampling the boxes of the industrial instances of
-\citet{Elhedhli2019}, with 70\% support and the partitioning recombination, for \cfgB{} (Supplementary~\sref{app:tuning}); for \cfgB{} the initial configuration given to irace
+\citet{Elhedhli2019}, with 70\% support and the partitioning recombination, for \cfgB{} (Section~\sref{app:tuning}); for \cfgB{} the initial configuration given to irace
 ranked first, so \cfgB{} is that configuration. The two tunings point in opposite directions: on the benchmark of \citet{Martello2000} irace chose $\tau=3.3$~ms, near the lower end of the range, preferring many quick constructions to a better load of each bin,
 whereas with many boxes per bin it chose the upper end (2~s). The method is implemented in C++ on the
 Metasolver framework, with HiGHS 1.15.1 \citep{Huangfu2018} as the LP and MILP solver.
@@ -493,7 +493,7 @@ Metasolver framework, with HiGHS 1.15.1 \citep{Huangfu2018} as the LP and MILP s
 
 Section~\ref{sec:e-setup} describes the setup, Section~\ref{sec:e-mpv} compares the method with the literature on the
 benchmark of \citet{Martello2000}, and Sections~\ref{sec:e-ind}--\ref{sec:e-lb} apply it to industrial instances with vertical support, to large instances and to instances with load bearing.
-Additional tables are in Supplementary~\sref{app:tables}.
+Tables and sections numbered with an S are in the supplementary material.
 
 \subsection{Experimental setup}
 \label{sec:e-setup}
@@ -514,19 +514,19 @@ of \cfgA{} without the harvest or the recombination, with a limit of $0.81\,T$, 
 
 \paragraph{Machine and protocol}
 The experiments ran on an Intel Core i5-14400 under Windows 11, four runs at a time with one thread each; times are
-wall-clock and include the generation of blocks (running four instances at a time does not change them; Supplementary~\sref{app:tables}). Unless stated otherwise, each configuration is run with three seeds; we report the total
+wall-clock and include the generation of blocks (running four instances at a time does not change them). Unless stated otherwise, each configuration is run with three seeds; we report the total
 number of bins over a set (mean and standard deviation over the seeds) and compare configurations by the two-sided Wilcoxon signed-rank test on the means per instance,
 without correction for multiplicity. The tests are exploratory: we interpret only the effects that repeat in several samples. The method
 was developed on the original instances of classes 1 and 4--8, and its parameters tuned on the development set (for \cfgB{}, on instances built by resampling the boxes of the industrial instances, so they are not independent of them; the instances of \citet{Feng2015} serve as an untuned check).
 The blind set served as a validation set, and no parameter was tuned on it. Classes 2 and 3 took no part in any decision and are the only test set.
-An independent program checked every solution for containment, overlap, completeness and, when required, support, load bearing and weight (options in Table~\sref{tab:e-commands}).
+An independent program checked every solution for containment, overlap, completeness and, when required, support, load bearing and weight.
 
 \paragraph{Literature}
 We compare with the totals published by \citet{Mahvash2018} (column generation), \citet{Goncalves2013} (BRKGA, together
 with GVND and the other methods of their Table~8), \citet{Zhu2012SD} (space defragmentation, SD), \citet{Elhedhli2019} (column generation over layers, LCGA) and \citet{Feng2015} (HGA-L; on the benchmark of \citet{Martello2000} they use instances that they generated, so we do not compare with them there).
 Only \citet{Croci2026} publish results per instance on the instances that we use; the other comparisons are by cells or totals.
 We scale the times of the methods to our machine with a rule of three on the single-thread rating of PassMark \citep{PassMark}: a time $t$ measured on a processor of rating $R$ is reported as $t\,R/3741$ seconds,
-where 3741 is the rating of ours (Table~\sref{tab:e-machines}). The scaling is approximate: the times of GVND and SD are time limits, \citet{Mahvash2018} report no time with fixed orientation, and for BRKGA, which evaluates its population in parallel, we give a range from its scaled wall-clock time to four times that time (one core, with a linear speed-up).
+where 3741 is the rating of ours. The scaling is approximate: the times of GVND and SD are time limits, \citet{Mahvash2018} report no time with fixed orientation, and for BRKGA, which evaluates its population in parallel, we give a range from its scaled wall-clock time to four times that time (one core, with a linear speed-up).
 A preprint of BRKGA \citep{Goncalves2012pre} reports 7253 bins on classes 1 and 4--8 and 9772 on the eight classes, with 300 generations instead of 200; we compare with the published article.
 
 \begin{table}[!t]
@@ -534,7 +534,7 @@ A preprint of BRKGA \citep{Goncalves2012pre} reports 7253 bins on classes 1 and 
 \small\setlength{\tabcolsep}{3.5pt}
 \caption{Total bins on the benchmark of \citet{Martello2000}, on classes 1 and 4--8 and on the eight classes (Cl.~1--8), with fixed orientation and with rotations; a dash means that no value is reported.
 Time: mean per instance on classes 1 and 4--8, scaled to our machine; for GVND and SD it is the time limit.
-Ours: \cfgA{}, mean over three seeds (standard deviation on classes 1 and 4--8) and mean time. $^\ast$From the scaled wall-clock time to four times that time (one core, linear speed-up). $^\ddagger$Mean CPU time with rotations of \citet{Mahvash2018} (306~s; model not given), scaled as in Table~\sref{tab:e-machines}. With rotations BRKGA is omitted: its averages are below the lower bound of \citet{Mahvash2018} in three cells.}
+Ours: \cfgA{}, mean over three seeds (standard deviation on classes 1 and 4--8) and mean time. $^\ast$From the scaled wall-clock time to four times that time (one core, linear speed-up). $^\ddagger$Mean CPU time with rotations of \citet{Mahvash2018} (306~s; model not given), scaled as in Section~\ref{sec:e-setup}. With rotations BRKGA is omitted: its averages are below the lower bound of \citet{Mahvash2018} in three cells.}
 \label{tab:e-scaled}
 % Generado por tools/analysis/make_tables_v2.py; no editar a mano.
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -592,7 +592,7 @@ Construction, $\kappa=1.55$ ($\kappa$ of A) & $7378.3\pm 3.1$ & 0.10 & $-$189.0 
 \end{table}
 
 Table~\ref{tab:e-ablation} adds the components one at a time with $T=14$~s. Guiding BSG by $v^{1.55}$ instead of the volume saves 189.0 bins in a single construction (better in 147 instances, worse in 8), and the squeaky wheel loop saves 119.3 more
-without worsening any instance. The recombination saves 4.3 bins ($p=0.027$, an indication under our protocol) and the harvest changes the total by 0.3 bins ($p=1.00$). The gain of the recombination with the harvest is clear only with the shortest budget: against the loop alone run for the same time, it saves 6.7 bins with $T=4$~s ($p=0.0035$) and 4.7 with $T=14$~s ($p=0.029$) on classes 1 and 4--8, and at most 3 bins, with $p>0.05$, with larger budgets, on classes 2 and 3 and on the blind set (Table~\sref{tab:e-sets} in Supplementary~\sref{app:tables}).
+without worsening any instance. The recombination saves 4.3 bins ($p=0.027$, an indication under our protocol) and the harvest changes the total by 0.3 bins ($p=1.00$). The gain of the recombination with the harvest is clear only with the shortest budget: against the loop alone run for the same time, it saves 6.7 bins with $T=4$~s ($p=0.0035$) and 4.7 with $T=14$~s ($p=0.029$) on classes 1 and 4--8, and at most 3 bins, with $p>0.05$, with larger budgets, on classes 2 and 3 and on the blind set (Table~\sref{tab:e-sets}).
 It costs little time: in 80 to 87\% of the runs with fixed orientation it ends at once, because the incumbent is at the lower bound or the first LP proves that the pool holds no better solution, and the MILP improves the incumbent in at most 2.9\%.
 
 \subsection{Industrial instances with vertical support}
@@ -670,22 +670,6 @@ totals, from other machines and with an unknown number of runs.
 \paragraph{Future work}
 The generator receives no information from the recombination; a natural extension is to use the dual prices of the pool as
 profits for BSG, as column generation does, and the same scheme could handle other loading constraints, such as load balance or fragility.
-\appendix
-% Apendice: validez de la variante de L2 (seccion Problem definition).
-\section{Validity of our variant of the bound $L_2$}
-\label{app:lb}
-
-Our implementation of the bound $L_2$ of \citet{Martello2000} admits in the volume term a slightly larger set of boxes, and the bound remains valid.
-Let $c$ be a stacking dimension and $a,b$ the other two dimensions
-of the bin, with sizes $D_a,D_b,D_c$, and let $s_a,s_b,s_c$ denote the sizes of a box in these dimensions
-and $v$ its volume. For integers $1\le \pi_a\le D_a/2$ and $1\le \pi_b\le D_b/2$, let $\mathcal{V}$ be the set of
-boxes with $s_a>D_a-\pi_a$ and $s_b>D_b-\pi_b$, and $\mathcal{W}$ the set of the other boxes with either $s_a>D_a/2$
-and $s_b>D_b/2$, or $s_a\ge \pi_a$ and $s_b\ge \pi_b$ (\citet{Martello2000} require in the second case also
-$s_a\le D_a/2$ and $s_b\le D_b/2$). The projection on the plane $(a,b)$ of a box of $\mathcal{V}$ intersects that of
-any box of $\mathcal{V}\cup \mathcal{W}$, because their sizes add up to more than $D_a$ and to more than $D_b$. Inside
-a bin, each box of $\mathcal{V}$ therefore occupies an interval of the dimension $c$ that is disjoint from those of the other boxes of
-$\mathcal{V}\cup \mathcal{W}$, and in a packing with $\zeta$ bins
-$\sum_{\mathcal{W}}v \le (\zeta D_c-\sum_{\mathcal{V}}s_c)\,D_aD_b$, which gives the bound.
 % Declaracion de disponibilidad de datos y codigo del paper de bin packing 3D (BSG_BPP).
 \section*{Data and code availability}
 \label{sec:availability}
@@ -702,6 +686,22 @@ The authors declare that they have no known competing financial interests or per
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation of this work the authors used Claude (Anthropic) to implement parts of the code, run and analyse the experiments, and draft and edit the text.
 After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+\appendix
+% Apendice: validez de la variante de L2 (seccion Problem definition).
+\section{Validity of our variant of the bound $L_2$}
+\label{app:lb}
+
+Our implementation of the bound $L_2$ of \citet{Martello2000} admits in the volume term a slightly larger set of boxes, and the bound remains valid.
+Let $c$ be a stacking dimension and $a,b$ the other two dimensions
+of the bin, with sizes $D_a,D_b,D_c$, and let $s_a,s_b,s_c$ denote the sizes of a box in these dimensions
+and $v$ its volume. For integers $1\le \pi_a\le D_a/2$ and $1\le \pi_b\le D_b/2$, let $\mathcal{V}$ be the set of
+boxes with $s_a>D_a-\pi_a$ and $s_b>D_b-\pi_b$, and $\mathcal{W}$ the set of the other boxes with either $s_a>D_a/2$
+and $s_b>D_b/2$, or $s_a\ge \pi_a$ and $s_b\ge \pi_b$ (\citet{Martello2000} require in the second case also
+$s_a\le D_a/2$ and $s_b\le D_b/2$). The projection on the plane $(a,b)$ of a box of $\mathcal{V}$ intersects that of
+any box of $\mathcal{V}\cup \mathcal{W}$, because their sizes add up to more than $D_a$ and to more than $D_b$. Inside
+a bin, each box of $\mathcal{V}$ therefore occupies an interval of the dimension $c$ that is disjoint from those of the other boxes of
+$\mathcal{V}\cup \mathcal{W}$, and in a packing with $\zeta$ bins
+$\sum_{\mathcal{W}}v \le (\zeta D_c-\sum_{\mathcal{V}}s_c)\,D_aD_b$, which gives the bound.
 \FloatBarrier
 \bibliographystyle{elsarticle-harv}
 \bibliography{references}

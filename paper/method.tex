@@ -87,7 +87,7 @@ Each bin is loaded by BSG, a beam search guided by a greedy algorithm \citep{Ara
 The blocks that fit in a free space are ranked with the evaluation function VCS of \citet{Araya2017}, in which we replace the volume of a block by its profit,
 the sum of the profits $p_t$ of its boxes (Section~\ref{sec:m-construct}). The greedy algorithm places the best ranked block until no space can hold one; the beam search
 branches on the best ranked blocks, evaluates each child by its greedy completion and returns the best load found, and it is repeated with increasing beam width
-until its time limit (details and parameters in Supplementary~\sref{app:bsg} and Table~\ref{tab:params}).
+until its time limit (details in Section~\sref{app:bsg} of the supplementary material; parameters in Table~\ref{tab:params}).
 We write $\textsc{LoadBin}(R,p,\tau)$ for one such search of $\tau$ seconds over the unplaced boxes $R\subseteq B$ with profits $p$; it returns a non-empty load $\ell\subseteq R$ when some box fits, its pattern
 $a$ and the positions of its boxes. The time $\tau$ excludes the generation of the blocks (about two milliseconds per call).
 
@@ -195,7 +195,7 @@ $r_j\le U-z$, which gives (ii).
 
 Part (ii) is reduced-cost fixing \citep{Wolsey1998}. The proposition refers to the columns of the pool only, so $\lceil z\rceil$ bounds what the pool can offer, not the optimum.
 
-The procedure (Supplementary Algorithm~\sref{alg:recombine}) starts from the incumbent $S^*$ and looks for a solution with at most $U=|S^*|-1$ bins. If $\lceil z\rceil\ge|S^*|$, part (i) shows that the pool holds no better solution and
+The procedure starts from the incumbent $S^*$ and looks for a solution with at most $U=|S^*|-1$ bins. If $\lceil z\rceil\ge|S^*|$, part (i) shows that the pool holds no better solution and
 the MILP is not solved (Section~\ref{sec:e-ablation} reports how often this happens). Otherwise the columns with $r_j>U-z$ are removed by part (ii), and the mixed-integer linear program (MILP) is solved on the rest plus the columns of $S^*$, which give it a feasible starting point.
 The repair step takes $x_j$ copies of the load of every pattern $j$ and, for each type with a surplus $e_t=\sum_j a_{tj}x_j-d_t>0$, removes $e_t$ boxes from the
 copies that come last in a fixed order, discarding the loads that become empty; removing a box cannot create an overlap, but it can leave a box without the support below it, which is why vertical support uses the partitioning model.
@@ -218,7 +218,7 @@ With the support requirement of Section~\ref{sec:problem}, one sub-block is stac
 and a block placed above the floor is accepted only if every box of its bottom layer has at least 70\% of its base area resting on the top faces of the boxes below. The check is made when a block is placed,
 so every load satisfies it, and the recombination uses the partitioning model.
 The load bearing constraint is also enforced inside BSG: a block is generated only if none of its boxes is overloaded, and it is placed only if, once its weight is propagated down through the boxes already in the bin, no box exceeds its capacity;
-blocks heavier than the remaining weight limit are not considered (Supplementary~\sref{app:lbimpl}).
+blocks heavier than the remaining weight limit are not considered (Section~\sref{app:lbimpl}).
 
 \subsection{Parameters and configurations}
 \label{sec:m-params}
@@ -252,7 +252,7 @@ Maximum number of blocks & $N_{\max}$ & $[500,20000]$ & 997 & 500\\
 
 We tuned them with irace \citep{LopezIbanez2016}, with the number of bins as cost, on instances that are not reported: 240 generated
 instances with the distribution of the benchmark of \citet{Martello2000} for \cfgA{}, and 64 instances built by resampling the boxes of the industrial instances of
-\citet{Elhedhli2019}, with 70\% support and the partitioning recombination, for \cfgB{} (Supplementary~\sref{app:tuning}); for \cfgB{} the initial configuration given to irace
+\citet{Elhedhli2019}, with 70\% support and the partitioning recombination, for \cfgB{} (Section~\sref{app:tuning}); for \cfgB{} the initial configuration given to irace
 ranked first, so \cfgB{} is that configuration. The two tunings point in opposite directions: on the benchmark of \citet{Martello2000} irace chose $\tau=3.3$~ms, near the lower end of the range, preferring many quick constructions to a better load of each bin,
 whereas with many boxes per bin it chose the upper end (2~s). The method is implemented in C++ on the
 Metasolver framework, with HiGHS 1.15.1 \citep{Huangfu2018} as the LP and MILP solver.
