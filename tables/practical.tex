@@ -1,0 +1,14 @@
+% Generado por tools/analysis/make_practical_table.py; no editar a mano.
+\begin{tabular}{@{}lrrlrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Bins} & & \multicolumn{2}{c}{Time (s)}\\
+\cmidrule(lr){5-6}\cmidrule(lr){8-9}
+Instances & Inst. & $n$ & Method & Method & Ours (\cfgB{}) & Diff. & Method & Ours\\
+\midrule
+\citet{Elhedhli2019}, $n\ge 500$ & 80 & 500--2000 & LCGA & 768.0 & \textbf{722.7} & $-5.9$\% & 268 & 25.8\\
+\citet{Elhedhli2019}, $n<500$ & 80 & 50--200 & LCGA & 115.0 & \textbf{110.0} & $-4.3$\% & 8.8 & 3.8\\
+\citet{Feng2015} & 315 & 100--5000 & HGA-L & 7862.7 & \textbf{6049} & $-23.1$\% & 463 & 41.6\\
+\citet{Croci2026}, vertical axis & 30 & 2020--2941 & TBS & 622 & \textbf{491} & $-21.1$\% & 28.8 & 33.0\\
+\citet{Croci2026}, six orientations & 30 & 2020--2941 & TBS & 573 & \textbf{465} & $-18.8$\% & 40.9 & 31.3\\
+\bottomrule
+\end{tabular}

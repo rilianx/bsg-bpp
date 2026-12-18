@@ -87,6 +87,19 @@ It costs little time: in 80 to 87\% of the runs with fixed orientation it ends a
 \subsection{Industrial instances with vertical support}
 \label{sec:e-ind}
 
+Table~\ref{tab:e-practical} summarises the results on the three sets of practical instances, which this section and Sections~\ref{sec:e-large} and~\ref{sec:e-lb} discuss.
+
+\begin{table}[!t]
+\centering
+\caption{Results on the three sets of practical instances: total bins over the instances for the published method and for configuration \cfgB{}, difference, and mean time per instance, with the times of the other methods scaled to our machine (Section~\ref{sec:e-setup}).
+\citet{Elhedhli2019}: 70\% support, fixed orientation, our instances generated with their generator (Section~\ref{sec:e-setup}), mean of three seeds.
+\citet{Feng2015}: six orientations, no support; HGA-L converted from its mean wasted volume.
+\citet{Croci2026}: 70\% support, load bearing and weight limit, with rotations about the vertical axis or six orientations.
+\cfgB{} runs once per instance on the last two sets.}
+\label{tab:e-practical}
+\input{../tables/practical}
+\end{table}
+
 \paragraph{Comparison with LCGA}
 With 70\% support on every box the covering model cannot be used, but the partitioning model can. Configuration \cfgB{} (Table~\ref{tab:params}) has $\kappa=1$, $\tau=2$~s per bin and a budget of $T=30$~s (its tuning is described in Section~\ref{sec:m-params}). For $n\ge 500$ it obtains 722.7 bins over the 16 cells against 768.0 for LCGA (5.9\% fewer; below in 11 cells, equal in 5, above in none),
 in 25.8~s per instance against 268~s for LCGA (608~s as reported, scaled as in Section~\ref{sec:e-setup}), about ten times faster (Table~\sref{tab:e-ind}, with the results by cell). On the 80 smaller instances it obtains 110.0 bins against 115.0 (4.3\% fewer; below in 2 cells, equal in 14), in 3.8~s against 8.8~s (19.9~s as reported), and over the 32 cells our total is 5.7\% below (832.7 against 883.0). These are differences between cell means, not paired comparisons. LCGA does not impose the support on every box (see below) and allows a tolerance of 5~mm in the heights, whereas we require exact contact.

@@ -35,13 +35,14 @@
 \makeatother
 % generado por make_labels.py a partir de supplement.aux; no editar a mano
 \expandafter\def\csname supp@alg:recombine\endcsname{S1}
-\expandafter\def\csname supp@app:bsg\endcsname{S1.1}
-\expandafter\def\csname supp@app:cost\endcsname{S1.2}
-\expandafter\def\csname supp@app:lbimpl\endcsname{S1.3}
+\expandafter\def\csname supp@app:bsg\endcsname{S1.2}
+\expandafter\def\csname supp@app:cost\endcsname{S1.3}
+\expandafter\def\csname supp@app:lb\endcsname{S1.1}
+\expandafter\def\csname supp@app:lbimpl\endcsname{S1.4}
 \expandafter\def\csname supp@app:method\endcsname{S1}
-\expandafter\def\csname supp@app:recombine\endcsname{S1.5}
+\expandafter\def\csname supp@app:recombine\endcsname{S1.6}
 \expandafter\def\csname supp@app:tables\endcsname{S2}
-\expandafter\def\csname supp@app:tuning\endcsname{S1.4}
+\expandafter\def\csname supp@app:tuning\endcsname{S1.5}
 \expandafter\def\csname supp@eq:vcs\endcsname{S1.1}
 \expandafter\def\csname supp@tab:e-cells\endcsname{S9}
 \expandafter\def\csname supp@tab:e-commands\endcsname{S4}
@@ -222,7 +223,7 @@ $\lceil \sum_t d_t v_t/(LWH)\rceil$ and the bounds $L_1$ and $L_2$ of \citet{Mar
 to the boxes that cannot be placed side by side in two of the dimensions, and $L_2$ adds a volume term for the other boxes. With
 rotations we use the continuous bound. The lower bound, denoted $\mathrm{LB}$, is used only to stop the search
 early and to report gaps. Our implementation of $L_2$ admits in the volume term a slightly larger set of boxes than
-\citet{Martello2000}; \ref{app:lb} shows that the bound remains valid.
+\citet{Martello2000}; Section~\sref{app:lb} of the supplementary material shows that the bound remains valid.
 % Seccion "Method" (version recortada para EJOR: 11 pt, 1.5 de interlineado, 35 paginas).
 % Requiere en el preambulo de main.tex: \usepackage{amssymb,amsthm,tikz}, \usetikzlibrary{arrows.meta,fit,backgrounds}
 % y \newtheorem{proposition}{Proposition}. Configuraciones A (Martello) y B (industrial): macros \cfgA y \cfgB.
@@ -598,6 +599,32 @@ It costs little time: in 80 to 87\% of the runs with fixed orientation it ends a
 \subsection{Industrial instances with vertical support}
 \label{sec:e-ind}
 
+Table~\ref{tab:e-practical} summarises the results on the three sets of practical instances, which this section and Sections~\ref{sec:e-large} and~\ref{sec:e-lb} discuss.
+
+\begin{table}[!t]
+\centering
+\caption{Results on the three sets of practical instances: total bins over the instances for the published method and for configuration \cfgB{}, difference, and mean time per instance, with the times of the other methods scaled to our machine (Section~\ref{sec:e-setup}).
+\citet{Elhedhli2019}: 70\% support, fixed orientation, our instances generated with their generator (Section~\ref{sec:e-setup}), mean of three seeds.
+\citet{Feng2015}: six orientations, no support; HGA-L converted from its mean wasted volume.
+\citet{Croci2026}: 70\% support, load bearing and weight limit, with rotations about the vertical axis or six orientations.
+\cfgB{} runs once per instance on the last two sets.}
+\label{tab:e-practical}
+% Generado por tools/analysis/make_practical_table.py; no editar a mano.
+\begin{tabular}{@{}lrrlrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Bins} & & \multicolumn{2}{c}{Time (s)}\\
+\cmidrule(lr){5-6}\cmidrule(lr){8-9}
+Instances & Inst. & $n$ & Method & Method & Ours (\cfgB{}) & Diff. & Method & Ours\\
+\midrule
+\citet{Elhedhli2019}, $n\ge 500$ & 80 & 500--2000 & LCGA & 768.0 & \textbf{722.7} & $-5.9$\% & 268 & 25.8\\
+\citet{Elhedhli2019}, $n<500$ & 80 & 50--200 & LCGA & 115.0 & \textbf{110.0} & $-4.3$\% & 8.8 & 3.8\\
+\citet{Feng2015} & 315 & 100--5000 & HGA-L & 7862.7 & \textbf{6049} & $-23.1$\% & 463 & 41.6\\
+\citet{Croci2026}, vertical axis & 30 & 2020--2941 & TBS & 622 & \textbf{491} & $-21.1$\% & 28.8 & 33.0\\
+\citet{Croci2026}, six orientations & 30 & 2020--2941 & TBS & 573 & \textbf{465} & $-18.8$\% & 40.9 & 31.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Comparison with LCGA}
 With 70\% support on every box the covering model cannot be used, but the partitioning model can. Configuration \cfgB{} (Table~\ref{tab:params}) has $\kappa=1$, $\tau=2$~s per bin and a budget of $T=30$~s (its tuning is described in Section~\ref{sec:m-params}). For $n\ge 500$ it obtains 722.7 bins over the 16 cells against 768.0 for LCGA (5.9\% fewer; below in 11 cells, equal in 5, above in none),
 in 25.8~s per instance against 268~s for LCGA (608~s as reported, scaled as in Section~\ref{sec:e-setup}), about ten times faster (Table~\sref{tab:e-ind}, with the results by cell). On the 80 smaller instances it obtains 110.0 bins against 115.0 (4.3\% fewer; below in 2 cells, equal in 14), in 3.8~s against 8.8~s (19.9~s as reported), and over the 32 cells our total is 5.7\% below (832.7 against 883.0). These are differences between cell means, not paired comparisons. LCGA does not impose the support on every box (see below) and allows a tolerance of 5~mm in the heights, whereas we require exact contact.
@@ -686,22 +713,6 @@ The authors declare that they have no known competing financial interests or per
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation of this work the authors used Claude (Anthropic) to implement parts of the code, run and analyse the experiments, and draft and edit the text.
 After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
-\appendix
-% Apendice: validez de la variante de L2 (seccion Problem definition).
-\section{Validity of our variant of the bound $L_2$}
-\label{app:lb}
-
-Our implementation of the bound $L_2$ of \citet{Martello2000} admits in the volume term a slightly larger set of boxes, and the bound remains valid.
-Let $c$ be a stacking dimension and $a,b$ the other two dimensions
-of the bin, with sizes $D_a,D_b,D_c$, and let $s_a,s_b,s_c$ denote the sizes of a box in these dimensions
-and $v$ its volume. For integers $1\le \pi_a\le D_a/2$ and $1\le \pi_b\le D_b/2$, let $\mathcal{V}$ be the set of
-boxes with $s_a>D_a-\pi_a$ and $s_b>D_b-\pi_b$, and $\mathcal{W}$ the set of the other boxes with either $s_a>D_a/2$
-and $s_b>D_b/2$, or $s_a\ge \pi_a$ and $s_b\ge \pi_b$ (\citet{Martello2000} require in the second case also
-$s_a\le D_a/2$ and $s_b\le D_b/2$). The projection on the plane $(a,b)$ of a box of $\mathcal{V}$ intersects that of
-any box of $\mathcal{V}\cup \mathcal{W}$, because their sizes add up to more than $D_a$ and to more than $D_b$. Inside
-a bin, each box of $\mathcal{V}$ therefore occupies an interval of the dimension $c$ that is disjoint from those of the other boxes of
-$\mathcal{V}\cup \mathcal{W}$, and in a packing with $\zeta$ bins
-$\sum_{\mathcal{W}}v \le (\zeta D_c-\sum_{\mathcal{V}}s_c)\,D_aD_b$, which gives the bound.
 \FloatBarrier
 \bibliographystyle{elsarticle-harv}
 \bibliography{references}

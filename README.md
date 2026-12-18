@@ -93,6 +93,7 @@ python3 tools/analysis/an_v3.py                   # tables/v3_ind_comp.tex and t
 BPP_RESULTS=results/bpp/campaigns/v3 python3 tools/analysis/an_diag.py   # diagnostics on classes 2 and 3
 python3 tools/analysis/an_data_large.py results/bpp/data_large/i5/data_large_s1.csv problems/clp/benchs/Feng2015
 python3 tools/analysis/an_croci_e80.py results/bpp/croci/i5 <converted Croci instances> croci_e80lb
+python3 tools/analysis/make_practical_table.py   # tables/practical.tex (summary of the three sets of practical instances)
 python3 tools/analysis/plot_croci_pallets.py <croci repo>/instances/e80 <croci repo>/solutions/e80/k10 \
   results/bpp/croci/i5/croci_e80lb_rotz_s1_sol/e80_178455_B.csv 178455 croci_pallets
 ```

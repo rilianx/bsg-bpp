@@ -1,7 +1,7 @@
 r"""Compara la configuracion B (seis rotaciones, sin apoyo) con HGA-L de Feng, Moon y Shin (2015) en las 315 instancias de Data_Large.
 HGA-L reporta el desperdicio medio (m3) por tamano; lo convertimos en contenedores medios con el volumen real de las cajas de cada instancia:
 contenedores = (desperdicio + volumen medio de las cajas) / volumen del contenedor del articulo (20 x 8 x 8 pies).
-Con un tercer argumento escribe la tabla corta del paper (LaTeX) en ese archivo.
+Con un tercer argumento escribe la tabla corta del paper (LaTeX) en ese archivo. Escribe ademas <runs>_summary.json.
 uso: python an_data_large.py <runs.csv o CSV de run_campaign.py> <carpeta con L_*_*.txt (convert_data_large.py, en mm)> [tabla.tex]"""
 import csv
 import os
@@ -55,6 +55,11 @@ def main(runs, inst, tex=None):
     print("Procedencia: HGA-L x 15 entero (+-0.02) en %d de %d tamanos; no en %s" % (len(ok), len(by), [n for n in sorted(by) if n not in ok]))
     print("Total: LB %.0f, B %.0f, HGA-L %.1f (%.1f%% menos), t medio B %.1f s vs HGA-L %.0f s" %
           (tot[1], tot[3], tot[2], 100 * (1 - tot[3] / tot[2]), tot[4] / tot[0], tot[5] / tot[0]))
+    # resumen para la tabla de instancias practicas del paper (make_practical_table.py)
+    import json
+    json.dump(dict(instances=tot[0], n_min=min(by), n_max=max(by), lb=tot[1], ours=tot[3], hgal=tot[2],
+                   t_ours=tot[4] / tot[0], t_hgal=tot[5] / tot[0], t_hgal_scaled=tot[5] / tot[0] * SC),
+              open(os.path.splitext(runs)[0] + "_summary.json", "w"), indent=1)
     if tex:
         trows += ["\\midrule", "Sum, all 21 sizes (315 instances) & %.0f & %.0f & & %.1f &\\\\" % (tot[1], tot[3], tot[2]),
                   "\\midrule", "Time per instance, all sizes (s)$^\\dagger$ & & & %.1f & & %.0f\\\\" % (tot[4] / tot[0], tot[5] / tot[0] * SC)]
