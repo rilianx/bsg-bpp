@@ -28,6 +28,8 @@
 \providecommand{\cfgA}{\textsc{A}}
 \providecommand{\cfgB}{\textsc{B}}
 \journal{Expert Systems with Applications}
+\newif\ifanon
+\anonfalse
 \emergencystretch=2em
 % referencias al manuscrito (main_labels.tex lo genera make_labels.py)
 \makeatletter
@@ -42,6 +44,7 @@
 
 \begin{frontmatter}
 \title{Supplementary material for ``A single container loader with learned priorities for the three-dimensional bin packing problem''}
+\ifanon\else
 \author[pucv]{Ignacio Araya}
 \author[pucv]{Nicol\'as Fuentes}
 \author[pucv]{Gonzalo Tello}
@@ -49,6 +52,7 @@
   addressline={Avenida Brasil 2950},
   city={Valpara\'iso},
   country={Chile}}
+\fi
 \begin{abstract}
 This document contains the material of the manuscript that is not central to its understanding: the validity of our variant of the bound $L_2$, the details of the method and the parameter tuning (Section S1), and additional tables (Section S2).
 Sections, tables, algorithms and equations of this document are numbered with an S; those without it are those of the manuscript.

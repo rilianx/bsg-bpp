@@ -28,6 +28,9 @@
 \providecommand{\cfgA}{\textsc{A}}
 \providecommand{\cfgB}{\textsc{B}}
 \journal{Expert Systems with Applications}
+% version anonima para la revision doble ciega: make_submission.py cambia \anonfalse por \anontrue
+\newif\ifanon
+\anonfalse
 \emergencystretch=2em
 % referencias a los anexos, que van en un PDF aparte (supplement.tex); supp_labels.tex lo genera make_labels.py
 \makeatletter
@@ -39,6 +42,7 @@
 
 \begin{frontmatter}
 \title{A single container loader with learned priorities for the three-dimensional bin packing problem}
+\ifanon\else
 \author[pucv]{Ignacio Araya\corref{cor1}}
 \ead{ignacio.araya@pucv.cl}
 \author[pucv]{Nicol\'as Fuentes}
@@ -50,6 +54,7 @@
   addressline={Avenida Brasil 2950},
   city={Valpara\'iso},
   country={Chile}}
+\fi
 
 \begin{abstract}
 Heuristics for the three-dimensional bin packing problem are usually compared on the benchmark of Martello, Pisinger and Vigo,

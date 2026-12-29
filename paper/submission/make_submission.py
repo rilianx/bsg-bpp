@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-r"""Arma los archivos para subir el paper a la revista (Editorial Manager no acepta subcarpetas):
-  out/source/  main.tex aplanado (todos los \input expandidos), references.bib, main.bbl, la figura y highlights.txt
-  out/main_source.zip  lo mismo en un zip
-  out/main.pdf, out/cover_letter.pdf
-  out/supplementary.pdf  material suplementario (anexos A a C; supplement.tex), que se sube aparte
+r"""Arma los archivos para subir el paper a la revista (Editorial Manager no acepta subcarpetas).
+Expert Systems with Applications usa revision doble ciega, asi que el manuscrito, el suplemento y las fuentes
+que se suben son la version anonima (\anontrue: sin autores, agradecimientos ni enlaces al repositorio):
+  out/manuscript_anonymous.pdf, out/supplementary_anonymous.pdf   manuscrito y material suplementario anonimos
+  out/source/, out/main_source.zip   main.tex anonimo aplanado, references.bib, main.bbl, la figura y highlights.txt
+  out/title_page.pdf   autores, afiliaciones, correos, ORCID, agradecimientos y enlaces (title_page.tex, authors.tex)
+  out/declaration_of_interest.pdf, out/orcid.pdf, out/cover_letter.pdf, out/highlights.txt
+  out/main.pdf, out/supplementary.pdf   version con autores (preprint)
 main.tex y supplement.tex se citan entre si con supp_labels.tex y main_labels.tex (los genera make_labels.py).
 Compila el main aplanado para comprobar que da el mismo PDF.
 uso: python3 make_submission.py   (desde paper/submission)"""
@@ -33,11 +36,19 @@ def run(cmd, cwd):
     subprocess.run(cmd, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def build(top, workdir, bib=True):
+def build(top, workdir, anon=False):
     """aplana top (main.tex o supplement.tex) en workdir, lo compila y devuelve (pdf, problemas en el log)"""
     os.makedirs(workdir, exist_ok=True)
     stem = os.path.splitext(top)[0]
     tex = expand(os.path.join(PAPER, top)).replace("{figures/croci_pallets}", "{croci_pallets}")
+    if anon:
+        assert tex.count("\\anonfalse\n") == 1
+        tex = tex.replace("\\anonfalse\n", "\\anontrue\n")
+        # quita del texto (no solo del PDF) lo que identifica a los autores: bloques \ifanon\else...\fi
+        # y, en los condicionales en linea \ifanon A\else B\fi, deja solo A
+        tex = re.sub(r"\\ifanon\\else\n.*?\n\\fi\n?", "", tex, flags=re.S)
+        tex = re.sub(r"(?<!newif)\\ifanon (.*?)\\else.*?\\fi", lambda m: m.group(1), tex, flags=re.S)
+        assert "\\ifanon\\else" not in tex and "\\ifanon " not in tex
     assert "\\input{" not in tex
     open(os.path.join(workdir, stem + ".tex"), "w", encoding="utf-8").write(tex)
     for f in ["references.bib", "highlights.txt", "figures/croci_pallets.pdf"]:
@@ -76,9 +87,16 @@ def main():
         if not changed:
             break
     shutil.copy(supp_pdf, os.path.join(OUT, "supplementary.pdf"))
+    shutil.copy(main_pdf, os.path.join(OUT, "main.pdf"))
+    full_bad = main_bad
+    # version anonima: la que se sube
     shutil.rmtree(SUPP, ignore_errors=True)
-    bad = main_bad
-    shutil.copy(os.path.join(SRC, "main.pdf"), os.path.join(OUT, "main.pdf"))
+    supp_pdf, supp_bad = build("supplement.tex", SUPP, anon=True)
+    shutil.copy(supp_pdf, os.path.join(OUT, "supplementary_anonymous.pdf"))
+    shutil.rmtree(SUPP, ignore_errors=True)
+    shutil.rmtree(SRC, ignore_errors=True)
+    main_pdf, bad = build("main.tex", SRC, anon=True)
+    shutil.copy(main_pdf, os.path.join(OUT, "manuscript_anonymous.pdf"))
     keep = ["main.tex", "references.bib", "main.bbl", "croci_pallets.pdf", "highlights.txt"]
     for f in os.listdir(SRC):
         if f not in keep:
@@ -86,10 +104,13 @@ def main():
     with zipfile.ZipFile(os.path.join(OUT, "main_source.zip"), "w", zipfile.ZIP_DEFLATED) as z:
         for f in keep:
             z.write(os.path.join(SRC, f), f)
-    run(["pdflatex", "-interaction=nonstopmode", "-output-directory", OUT, "cover_letter.tex"], HERE)
-    for f in os.listdir(OUT):
-        if f.startswith("cover_letter.") and not f.endswith(".pdf"):
-            os.remove(os.path.join(OUT, f))
+    for doc in ["cover_letter", "title_page", "declaration_of_interest", "orcid"]:
+        run(["pdflatex", "-interaction=nonstopmode", "-output-directory", OUT, doc + ".tex"], HERE)
+        for f in os.listdir(OUT):
+            if f.startswith(doc + ".") and not f.endswith(".pdf"):
+                os.remove(os.path.join(OUT, f))
+    shutil.copy(os.path.join(PAPER, "highlights.txt"), OUT)
+    print("main con autores: %d problemas en el log" % full_bad)
     print("main aplanado: %d problemas en el log (undefined o errores)" % bad)
     print("suplemento: %d problemas en el log" % supp_bad)
     print("listo:", sorted(os.listdir(OUT)), sorted(os.listdir(SRC)))

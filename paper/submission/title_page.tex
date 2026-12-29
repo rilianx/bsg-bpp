@@ -1,0 +1,44 @@
+% Pagina de titulo (datos de autores) para Expert Systems with Applications, que usa revision doble ciega.
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\input{authors}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries \paperTitle\par}
+\vspace{1.2em}
+{\large Ignacio Araya$^{a,*}$, Nicol\'as Fuentes$^{a}$, Gonzalo Tello$^{a}$\par}
+\vspace{0.8em}
+$^{a}$Escuela de Ingenier\'ia Inform\'atica, Pontificia Universidad Cat\'olica de Valpara\'iso,\\
+Avenida Brasil 2950, Valpara\'iso, Chile
+\end{center}
+\vspace{1em}
+
+\textbf{Authors}
+
+\begin{tabular}{@{}lll@{}}
+Ignacio Araya (corresponding author) & \href{mailto:ignacio.araya@pucv.cl}{ignacio.araya@pucv.cl} & ORCID: \showorcid{\orcidAraya}\\
+Nicol\'as Fuentes & \href{mailto:nicolas.fuentes@pucv.cl}{nicolas.fuentes@pucv.cl} & ORCID: \showorcid{\orcidFuentes}\\
+Gonzalo Tello & \href{mailto:gonzalo.tello.v@mail.pucv.cl}{gonzalo.tello.v@mail.pucv.cl} & ORCID: \showorcid{\orcidTello}\\
+\end{tabular}
+
+$^{*}$\textbf{Corresponding author:} Ignacio Araya, Escuela de Ingenier\'ia Inform\'atica, Pontificia Universidad Cat\'olica de Valpara\'iso, Avenida Brasil 2950, Valpara\'iso, Chile. E-mail: \href{mailto:ignacio.araya@pucv.cl}{ignacio.araya@pucv.cl}.
+
+\textbf{Acknowledgements}
+
+This work was supported by ANID through FONDECYT Regular grant 1260159. We thank Samir Elhedhli, Fatma Gzara and Burak Yildiz for giving us access to their instance generator.
+
+\textbf{Data and code availability}
+
+The implementation, the instances, the scripts that build every table and figure, and the result files of every experiment are available at \url{https://github.com/rilianx/bsg-bpp}; the version used in the paper is archived at Zenodo (\url{https://doi.org/10.5281/zenodo.25250414}). These links are omitted from the anonymous manuscript.
+
+\textbf{Declaration of competing interest}
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+\end{document}
