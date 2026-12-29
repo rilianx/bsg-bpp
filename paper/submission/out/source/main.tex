@@ -1,4 +1,4 @@
-% Paper de bin packing 3D (BSG_BPP), en la plantilla elsarticle de Elsevier (European Journal of Operational Research).
+% Paper de bin packing 3D (BSG_BPP), en la plantilla elsarticle de Elsevier (Expert Systems with Applications).
 % Compilar: pdflatex main; bibtex main; pdflatex main; pdflatex main. La version Kindle se genera con make_kindle.py.
 \documentclass[review,11pt,authoryear]{elsarticle}
 \usepackage[T1]{fontenc}
@@ -27,7 +27,7 @@
 \newtheorem{proposition}{Proposition}
 \providecommand{\cfgA}{\textsc{A}}
 \providecommand{\cfgB}{\textsc{B}}
-\journal{European Journal of Operational Research}
+\journal{Expert Systems with Applications}
 \emergencystretch=2em
 % referencias a los anexos, que van en un PDF aparte (supplement.tex); supp_labels.tex lo genera make_labels.py
 \makeatletter
@@ -90,7 +90,7 @@ Packing \sep three-dimensional bin packing \sep beam search \sep squeaky wheel o
 \end{frontmatter}
 
 
-% Seccion "Introduction" del paper de bin packing 3D (BSG_BPP). Version para EJOR (recortada).
+% Seccion "Introduction" del paper de bin packing 3D (BSG_BPP).
 \section{Introduction}
 \label{sec:intro}
 
@@ -142,7 +142,7 @@ incumbent is already the best combination in the pool, so that no integer progra
   An ablation shows that most of the result comes from the profits and the loop, and the recombination is a substitute
   for search time. We use matched-time controls and paired tests, and a test set that took no part in any decision.
 \end{itemize}
-% Seccion "Related work" del paper de bin packing 3D (BSG_BPP). Version para EJOR (recortada).
+% Seccion "Related work" del paper de bin packing 3D (BSG_BPP).
 \section{Related work}
 \label{sec:related}
 
@@ -189,7 +189,7 @@ limits, and \citet{Tresca2022} build layers and then pallets with two mixed inte
 Their problem requires 70\% support and adds load bearing, a weight limit per pallet and rotations about the vertical axis; on instances generated with the generator of \citet{Gzara2020} they report 22\% fewer pallets than the column generation of \citet{Gzara2020} and 26\% fewer than \citet{Tresca2022}.
 Our method is also a beam search without layers, but BSG places blocks of boxes, the profits of the box types are learned
 from one construction to the next, and the bins are recombined at the end. We compare with \citet{Croci2026} in Section~\ref{sec:e-lb}.
-% Seccion "Problem definition" del paper de bin packing 3D (BSG_BPP). Version para EJOR (recortada).
+% Seccion "Problem definition" del paper de bin packing 3D (BSG_BPP).
 \section{Problem definition}
 \label{sec:problem}
 
@@ -224,7 +224,7 @@ to the boxes that cannot be placed side by side in two of the dimensions, and $L
 rotations we use the continuous bound. The lower bound, denoted $\mathrm{LB}$, is used only to stop the search
 early and to report gaps. Our implementation of $L_2$ admits in the volume term a slightly larger set of boxes than
 \citet{Martello2000}, and the bound remains valid (Supplementary Section~\sref{app:lb}).
-% Seccion "Method" (version recortada para EJOR: 11 pt, 1.5 de interlineado, 35 paginas).
+% Seccion "Method".
 % Requiere en el preambulo de main.tex: \usepackage{amssymb,amsthm,tikz}, \usetikzlibrary{arrows.meta,fit,backgrounds}
 % y \newtheorem{proposition}{Proposition}. Configuraciones A (Martello) y B (industrial): macros \cfgA y \cfgB.
 \providecommand{\cfgA}{\textsc{A}}
@@ -484,7 +484,7 @@ whereas with many boxes per bin it chose the upper end (2~s). The method is impl
 Metasolver framework, with HiGHS 1.15.1 \citep{Huangfu2018} as the LP and MILP solver.
 ﻿% Seccion de experimentos del paper de bin packing 3D (BSG_BPP), version con una configuracion por tipo de benchmark (plan v2).
 % Las tablas tables/v2_*.tex las genera tools/analysis/make_tables_v2.py desde los resultados.
-% Version para EJOR (35 paginas): las tablas de componentes industriales y de coste del apoyo, la figura de pallets y los detalles
+% las tablas de componentes industriales y de coste del apoyo, la figura de pallets y los detalles
 % del escalado de tiempos estan en el material suplementario (appendix_tables.tex).
 \providecommand{\cfgA}{\textsc{A}}
 \providecommand{\cfgB}{\textsc{B}}
@@ -664,7 +664,7 @@ As in Section~\ref{sec:e-large}, the first construction already exceeds the sear
 \caption{The pallets of instance 178455 of \citet{Croci2026} (2232 boxes, rotations about the vertical axis), sorted by the fraction of their volume occupied by boxes, shown below each pallet. Top: \cfgB{} with load bearing and the weight limit. Bottom: the solution that \citet{Croci2026} publish for TBS (21 pallets).}
 \label{fig:e-lb}
 \end{figure}
-% Seccion "Conclusions" del paper de bin packing 3D (BSG_BPP). Version para EJOR (recortada).
+% Seccion "Conclusions" del paper de bin packing 3D (BSG_BPP).
 \section{Conclusions}
 \label{sec:conclusions}
 
@@ -707,7 +707,7 @@ The instances of \citet{Feng2015} are no longer available at the address given i
 \footnote{\url{http://scm.snu.ac.kr/research/Data_Large.rar}. The copy, obtained in an earlier stage of this project, agrees with their results: in 19 of the 21 sizes, their mean wasted volume plus the mean volume of the boxes of the copy gives a whole number of containers.}
 those of \citet{Croci2026}, with the solutions of TBS, are in their public repository.%
 \footnote{\url{https://github.com/Daddeee/tetris-beam-search-instances}.}
-% Declaraciones que pide Elsevier (European Journal of Operational Research).
+% Declaraciones que pide Elsevier (Expert Systems with Applications).
 \section*{Acknowledgements}
 This work was supported by ANID through FONDECYT Regular grant 1260159. We thank Samir Elhedhli, Fatma Gzara and Burak Yildiz for giving us access to their instance generator.
 

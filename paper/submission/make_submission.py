@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-r"""Arma los archivos para subir el paper a EJOR (Editorial Manager no acepta subcarpetas):
+r"""Arma los archivos para subir el paper a la revista (Editorial Manager no acepta subcarpetas):
   out/source/  main.tex aplanado (todos los \input expandidos), references.bib, main.bbl, la figura y highlights.txt
   out/main_source.zip  lo mismo en un zip
   out/main.pdf, out/cover_letter.pdf

@@ -2,7 +2,7 @@
 
 Code, instances and results of the paper
 
-> I. Araya, N. Fuentes and G. Tello. *A single container loader with learned priorities for the three-dimensional bin packing problem.* Submitted to the European Journal of Operational Research.
+> I. Araya, N. Fuentes and G. Tello. *A single container loader with learned priorities for the three-dimensional bin packing problem.* Submitted to Expert Systems with Applications.
 
 Archived at Zenodo: https://doi.org/10.5281/zenodo.25250414
 

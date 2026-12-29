@@ -1,24 +1,29 @@
-% Carta de presentacion para EJOR. Compilar con make_submission.py (o pdflatex cover_letter).
+% Carta de presentacion para Expert Systems with Applications. Compilar con make_submission.py (o pdflatex cover_letter).
 \documentclass[11pt]{letter}
-\usepackage[hmargin=2cm,vmargin=1.6cm]{geometry}
+\usepackage[hmargin=2cm,vmargin=1.2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{enumitem}
+\linespread{0.97}
 \signature{Ignacio Araya (corresponding author)\\\texttt{ignacio.araya@pucv.cl}}
 \address{Escuela de Ingenier\'ia Inform\'atica\\Pontificia Universidad Cat\'olica de Valpara\'iso\\Avenida Brasil 2950, Valpara\'iso, Chile}
 \begin{document}
-\begin{letter}{The Editors\\European Journal of Operational Research}
+\begin{letter}{The Editors\\Expert Systems with Applications}
 \opening{Dear Editors,}
 
-We submit the manuscript ``A single container loader with learned priorities for the three-dimensional bin packing problem'', by Ignacio Araya, Nicol\'as Fuentes and Gonzalo Tello, for consideration as a Theory and Methodology paper in the \emph{European Journal of Operational Research}. This is a revised version of our submission, which was returned at the technical check because it exceeded the page limit: the manuscript now has 35 pages, including tables, figures and references, and is set in 11~pt with 1.5 line spacing throughout. The proof for the lower bound, the details of the method and the additional tables are in a separate supplementary file.
+We submit the research article ``A single container loader with learned priorities for the three-dimensional bin packing problem'', by Ignacio Araya, Nicol\'as Fuentes and Gonzalo Tello, for consideration in \emph{Expert Systems with Applications}. All three authors are listed, in the submission system and on the title page, with their institutional e-mail addresses at the Pontificia Universidad Cat\'olica de Valpara\'iso (ignacio.araya@pucv.cl, nicolas.fuentes@pucv.cl, gonzalo.tello.v@mail.pucv.cl).
 
-Heuristics for the three-dimensional bin packing problem are usually compared on the benchmark of Martello, Pisinger and Vigo, whose bins hold about four boxes each. Pallets and containers in practice hold more than a hundred boxes, and there the quality of a solution depends mostly on how well each bin is loaded. We build a bin packing method on a beam search designed for the single container loading problem: bins are loaded one at a time, the loader is guided by box profits that a squeaky wheel loop learns from one construction to the next, and the bins built during the search are recombined at the end by a set covering or set partitioning model, whose LP relaxation tells when the pool cannot improve the incumbent. Vertical support, load bearing and weight limits are enforced inside the beam search, so the rest of the method does not change.
+Pallets and containers hold more than a hundred boxes, but heuristics for three-dimensional bin packing are designed on a benchmark with about four boxes per bin, where the quality of each load matters little. The novel contributions of the paper to the published literature are:
+\begin{itemize}[leftmargin=1.5em,itemsep=0pt,topsep=1pt]
+\item \emph{A state-of-the-art single container loader as the engine of a bin packing method.} The bins are loaded one at a time by BSG, a beam search for the single container loading problem, guided by a priority per box type that a squeaky wheel loop learns from the occupancy of the bins of the previous construction. To our knowledge, this combination had not been studied on the classical benchmark or under practical loading constraints.
+\item \emph{Practical constraints handled inside the loader.} Vertical support, load bearing and weight limits are checked when a block of boxes is placed, so that one method, with the same parameter values, serves the three sets of practical instances.
+\item \emph{A clear improvement on practical instances.} The method uses 5.9\% fewer bins than a column generation over layers on industrial instances with vertical support and 500 boxes or more, in a tenth of the time; 23\% fewer than a hybrid genetic algorithm on instances with up to 5000 boxes; and about 20\% fewer pallets than a recent beam search on industrial instances with load bearing, in all 30 instances. An independent program checks every solution; it finds 2384 overloaded boxes in the published solutions of that beam search and none in ours. On the classical benchmark the method ties the best published results.
+\item \emph{Evidence on where the gain comes from.} An ablation with matched time budgets and paired tests shows that, on bins with many boxes, the quality of the loader explains most of the advantage, while the recombination of the bins by a set covering or partitioning model mainly substitutes for search time; its LP relaxation proves in most runs that the pool cannot improve the incumbent.
+\item \emph{Open material.} The code, the instances (including 160 industrial instances that we generated) and the result files of every experiment are public and archived.
+\end{itemize}
 
-The method ties the best published results on the classical benchmark. On three sets of practical instances with up to 5000 boxes it uses fewer bins than the methods published for them: 5.9\% fewer than a column generation over layers on industrial instances with vertical support and 500 boxes or more, 23\% fewer than a hybrid genetic algorithm on large instances, and about 20\% fewer than a recent beam search on industrial instances with load bearing. An ablation shows where the gain comes from. We believe the paper suits the journal, which has published much of the work on container loading and bin packing that we build on and compare with, including recent articles on beam search for container loading and on pallet loading with load bearing.
-
-The code, the instances that we may redistribute, the converters for the others, and the result files of every experiment are publicly available, and every solution was checked by an independent program.
-
-The manuscript is original, has not been published, and is not under consideration elsewhere. All authors have approved it, and we declare no competing interests. The use of generative AI tools in its preparation is stated in the manuscript.
+We believe the paper suits the journal, which has published much work on container loading and bin packing. The manuscript is original, has not been published, and is not under consideration elsewhere. All authors have approved it, and we declare no competing interests. The use of generative AI tools in its preparation is stated in the manuscript.
 
 \closing{Yours sincerely,}
 \end{letter}
